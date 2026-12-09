@@ -2080,6 +2080,182 @@
         modal.querySelector(".modal-box").classList.remove("modal-wide");
         modal.classList.add("hidden");
       }
+
+      /* -----------------------------------------------------------------
+         4B. BANK DATA 15 SOAL (10 PG BERILUSTRASI SVG + 5 URAIAN)
+         ----------------------------------------------------------------- */
+      var QUIZ_DATA = [
+        {
+          id: 1,
+          type: "mc",
+          topic: "Konsep Dasar Usaha",
+          question: "Dalam konsep usaha pada fisika, dua variabel utama yang memengaruhi besar usaha apabila gaya searah perpindahan adalah ....",
+          svg: '<svg viewBox="0 0 320 110"><line x1="15" y1="88" x2="305" y2="88" stroke="#94a3b8" stroke-width="3"/><rect x="55" y="46" width="52" height="42" rx="6" fill="#4f46e5"/><text x="81" y="71" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Benda</text><line x1="112" y1="67" x2="178" y2="67" stroke="#e11d48" stroke-width="3.5"/><polygon points="178,61 190,67 178,73" fill="#e11d48"/><text x="150" y="57" fill="#e11d48" font-size="12" font-weight="bold" text-anchor="middle">Gaya (F)</text><line x1="81" y1="101" x2="235" y2="101" stroke="#059669" stroke-width="2.5" stroke-dasharray="5,3"/><polygon points="235,96 245,101 235,106" fill="#059669"/><text x="163" y="96" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">Perpindahan (s)</text></svg>',
+          options: [
+            { key: "A", text: "Massa dan waktu" },
+            { key: "B", text: "Gaya dan perpindahan" },
+            { key: "C", text: "Kecepatan dan massa" },
+            { key: "D", text: "Energi dan daya" }
+          ],
+          correct: "B",
+          explanation: "Secara matematis, usaha yang dilakukan oleh gaya konstan searah perpindahan dirumuskan W = F × s, sehingga dipengaruhi oleh besar gaya (F) dan perpindahan benda (s)."
+        },
+        {
+          id: 2,
+          type: "mc",
+          topic: "Perhitungan Usaha (W = F × s)",
+          question: "Seorang siswa mendorong meja dengan gaya sebesar 40 N sehingga meja berpindah sejauh 3 meter searah gaya. Besar usaha yang dilakukan siswa adalah ....",
+          svg: '<svg viewBox="0 0 320 110"><line x1="15" y1="90" x2="305" y2="90" stroke="#94a3b8" stroke-width="3"/><rect x="48" y="52" width="58" height="38" rx="5" fill="#0284c7"/><text x="77" y="75" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Meja</text><line x1="112" y1="71" x2="175" y2="71" stroke="#e11d48" stroke-width="3.5"/><polygon points="175,65 187,71 175,77" fill="#e11d48"/><text x="148" y="60" fill="#e11d48" font-size="12" font-weight="bold" text-anchor="middle">F = 40 N</text><rect x="215" y="52" width="58" height="38" rx="5" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><text x="160" y="104" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">s = 3 meter</text></svg>',
+          options: [
+            { key: "A", text: "12 J" },
+            { key: "B", text: "40 J" },
+            { key: "C", text: "120 J" },
+            { key: "D", text: "160 J" }
+          ],
+          correct: "C",
+          explanation: "Diketahui F = 40 N dan s = 3 m searah gaya. Maka W = F × s = 40 N × 3 m = 120 Joule (J)."
+        },
+        {
+          id: 3,
+          type: "mc",
+          topic: "Gaya Tegak Lurus Perpindahan",
+          question: "Seseorang membawa tas dengan gaya ke atas sebesar 30 N sambil berjalan mendatar sejauh 10 meter. Usaha yang dilakukan gaya ke atas terhadap tas adalah ....",
+          svg: '<svg viewBox="0 0 320 115"><line x1="15" y1="95" x2="305" y2="95" stroke="#94a3b8" stroke-width="3"/><rect x="75" y="54" width="44" height="34" rx="6" fill="#d97706"/><text x="97" y="75" fill="white" font-size="11" font-weight="bold" text-anchor="middle">Tas</text><line x1="97" y1="50" x2="97" y2="16" stroke="#e11d48" stroke-width="3"/><polygon points="92,18 97,8 102,18" fill="#e11d48"/><text x="144" y="25" fill="#e11d48" font-size="11" font-weight="bold">F = 30 N (ke atas)</text><line x1="125" y1="71" x2="235" y2="71" stroke="#059669" stroke-width="3"/><polygon points="235,66 245,71 235,76" fill="#059669"/><text x="185" y="62" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">s = 10 m (mendatar)</text><rect x="97" y="59" width="12" height="12" fill="none" stroke="#334155" stroke-width="1.5"/></svg>',
+          options: [
+            { key: "A", text: "0 J" },
+            { key: "B", text: "30 J" },
+            { key: "C", text: "300 J" },
+            { key: "D", text: "3.000 J" }
+          ],
+          correct: "A",
+          explanation: "Arah gaya ke atas (vertikal) membentuk sudut 90° (tegak lurus) terhadap arah perpindahan mendatar. Karena cos 90° = 0, maka W = F × s × cos 90° = 0 J."
+        },
+        {
+          id: 4,
+          type: "mc",
+          topic: "Perbandingan Besar Usaha",
+          question: "Dua siswa mendorong benda dengan gaya yang sama, yaitu 50 N. Siswa pertama menyebabkan benda berpindah sejauh 2 meter, sedangkan siswa kedua menyebabkan benda berpindah sejauh 4 meter. Kesimpulan yang tepat adalah ....",
+          svg: '<svg viewBox="0 0 320 115"><text x="15" y="28" fill="#334155" font-size="11" font-weight="bold">Siswa 1 (F=50N):</text><rect x="115" y="14" width="28" height="20" rx="4" fill="#4f46e5"/><line x1="148" y1="24" x2="205" y2="24" stroke="#059669" stroke-width="3"/><text x="176" y="18" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">s = 2 m</text><text x="15" y="78" fill="#334155" font-size="11" font-weight="bold">Siswa 2 (F=50N):</text><rect x="115" y="64" width="28" height="20" rx="4" fill="#0284c7"/><line x1="148" y1="74" x2="275" y2="74" stroke="#059669" stroke-width="3"/><text x="212" y="68" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">s = 4 m</text></svg>',
+          options: [
+            { key: "A", text: "Usaha siswa pertama lebih besar" },
+            { key: "B", text: "Usaha siswa kedua lebih besar" },
+            { key: "C", text: "Keduanya menghasilkan usaha yang sama" },
+            { key: "D", text: "Usaha keduanya tidak dapat dihitung" }
+          ],
+          correct: "B",
+          explanation: "Usaha siswa pertama W₁ = 50 N × 2 m = 100 J, sedangkan usaha siswa kedua W₂ = 50 N × 4 m = 200 J. Jadi usaha siswa kedua lebih besar."
+        },
+        {
+          id: 5,
+          type: "mc",
+          topic: "Energi Potensial Gravitasi",
+          question: "Air yang tertampung di sebuah bendungan memiliki energi karena berada pada ketinggian tertentu. Energi tersebut disebut ....",
+          svg: '<svg viewBox="0 0 320 115"><rect x="25" y="22" width="120" height="68" fill="#38bdf8" opacity="0.75"/><polygon points="145,20 175,20 195,95 145,95" fill="#64748b"/><line x1="15" y1="95" x2="305" y2="95" stroke="#334155" stroke-width="3"/><line x1="215" y1="22" x2="215" y2="95" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/><text x="262" y="60" fill="#e11d48" font-size="11" font-weight="bold" text-anchor="middle">Ketinggian (h)</text></svg>',
+          options: [
+            { key: "A", text: "Energi kinetik" },
+            { key: "B", text: "Energi kimia" },
+            { key: "C", text: "Energi potensial gravitasi" },
+            { key: "D", text: "Energi potensial elastis" }
+          ],
+          correct: "C",
+          explanation: "Energi yang dimiliki suatu benda karena kedudukan atau ketinggiannya terhadap permukaan bumi disebut energi potensial gravitasi (Ep = m × g × h)."
+        },
+        {
+          id: 6,
+          type: "mc",
+          topic: "Energi Kinetik",
+          question: "Sebuah sepeda sedang melaju di jalan raya. Energi yang dimiliki sepeda karena gerakannya adalah ....",
+          svg: '<svg viewBox="0 0 320 110"><line x1="15" y1="90" x2="305" y2="90" stroke="#64748b" stroke-width="3"/><circle cx="115" cy="72" r="16" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="195" cy="72" r="16" fill="none" stroke="#1e293b" stroke-width="3"/><polyline points="115,72 150,48 182,48 195,72 150,72 115,72" fill="none" stroke="#4f46e5" stroke-width="3"/><line x1="225" y1="58" x2="285" y2="58" stroke="#059669" stroke-width="3"/><polygon points="285,53 295,58 285,63" fill="#059669"/><text x="255" y="48" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">Melaju (v)</text></svg>',
+          options: [
+            { key: "A", text: "Energi potensial" },
+            { key: "B", text: "Energi kinetik" },
+            { key: "C", text: "Energi kimia" },
+            { key: "D", text: "Energi elastis" }
+          ],
+          correct: "B",
+          explanation: "Setiap benda yang bergerak dengan kecepatan tertentu memiliki energi kinetik (Ek = ½ × m × v²)."
+        },
+        {
+          id: 7,
+          type: "mc",
+          topic: "Energi Kimia",
+          question: "Baterai yang belum digunakan menyimpan energi dalam bentuk ....",
+          svg: '<svg viewBox="0 0 320 110"><rect x="115" y="30" width="90" height="54" rx="8" fill="#059669"/><rect x="148" y="20" width="24" height="10" rx="2" fill="#64748b"/><text x="160" y="54" fill="white" font-size="16" font-weight="bold" text-anchor="middle">+</text><text x="160" y="75" fill="white" font-size="16" font-weight="bold" text-anchor="middle">−</text><text x="258" y="60" fill="#047857" font-size="11" font-weight="bold" text-anchor="middle">Zat Kimia</text></svg>',
+          options: [
+            { key: "A", text: "Energi cahaya" },
+            { key: "B", text: "Energi gerak" },
+            { key: "C", text: "Energi bunyi" },
+            { key: "D", text: "Energi kimia" }
+          ],
+          correct: "D",
+          explanation: "Baterai menyimpan energi dalam bentuk energi kimia di dalam sel-sel elektrokimianya yang siap diubah menjadi energi listrik saat dihubungkan ke rangkaian."
+        },
+        {
+          id: 8,
+          type: "mc",
+          topic: "Transformasi Energi Listrik",
+          question: "Ketika lampu LED dinyalakan, energi listrik mengalami perubahan menjadi ....",
+          svg: '<svg viewBox="0 0 320 115"><circle cx="160" cy="52" r="24" fill="#fde047" stroke="#eab308" stroke-width="3"/><rect x="148" y="74" width="24" height="16" rx="3" fill="#64748b"/><line x1="160" y1="14" x2="160" y2="23" stroke="#f59e0b" stroke-width="3"/><line x1="118" y1="30" x2="127" y2="36" stroke="#f59e0b" stroke-width="3"/><line x1="202" y1="30" x2="193" y2="36" stroke="#f59e0b" stroke-width="3"/><text x="160" y="106" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">Listrik → Cahaya (+ sedikit panas)</text></svg>',
+          options: [
+            { key: "A", text: "Energi cahaya dan panas" },
+            { key: "B", text: "Energi kimia dan gerak" },
+            { key: "C", text: "Energi potensial dan bunyi" },
+            { key: "D", text: "Energi kinetik dan elastis" }
+          ],
+          correct: "A",
+          explanation: "Lampu LED mengubah energi listrik terutama menjadi energi cahaya untuk penerangan serta sebagian kecil menjadi energi panas."
+        },
+        {
+          id: 9,
+          type: "mc",
+          topic: "Perubahan Energi pada PLTA",
+          question: "Air dari bendungan dialirkan menuju turbin pada pembangkit listrik tenaga air (PLTA). Urutan perubahan energi yang tepat adalah ....",
+          svg: '<svg viewBox="0 0 320 110"><rect x="12" y="34" width="66" height="42" rx="8" fill="#0284c7"/><text x="45" y="59" fill="white" font-size="10" font-weight="bold" text-anchor="middle">Ep Air</text><text x="88" y="59" fill="#334155" font-size="13" font-weight="bold">→</text><rect x="98" y="34" width="64" height="42" rx="8" fill="#059669"/><text x="130" y="59" fill="white" font-size="10" font-weight="bold" text-anchor="middle">Ek Air</text><text x="172" y="59" fill="#334155" font-size="13" font-weight="bold">→</text><rect x="182" y="34" width="60" height="42" rx="8" fill="#d97706"/><text x="212" y="59" fill="white" font-size="10" font-weight="bold" text-anchor="middle">Turbin</text><text x="251" y="59" fill="#334155" font-size="13" font-weight="bold">→</text><rect x="260" y="34" width="50" height="42" rx="8" fill="#4f46e5"/><text x="285" y="59" fill="white" font-size="10" font-weight="bold" text-anchor="middle">Listrik</text></svg>',
+          options: [
+            { key: "A", text: "Energi kimia → energi panas → energi listrik" },
+            { key: "B", text: "Energi potensial gravitasi → energi kinetik → energi mekanik → energi listrik" },
+            { key: "C", text: "Energi listrik → energi kimia → energi kinetik" },
+            { key: "D", text: "Energi panas → energi cahaya → energi listrik" }
+          ],
+          correct: "B",
+          explanation: "Air di bendungan tinggi memiliki energi potensial gravitasi, saat mengalir turun berubah menjadi energi kinetik yang memutar turbin (energi mekanik), lalu generator mengubahnya menjadi energi listrik."
+        },
+        {
+          id: 10,
+          type: "mc",
+          topic: "Evaluasi Perubahan Bentuk Energi",
+          question: "Perhatikan pernyataan berikut!\n\"Seorang siswa menyatakan bahwa lampu LED dan kipas angin menghasilkan bentuk energi akhir yang sama karena keduanya menggunakan energi listrik.\"\nPenilaian yang paling tepat terhadap pernyataan tersebut adalah ....",
+          svg: '<svg viewBox="0 0 320 110"><rect x="25" y="25" width="115" height="60" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="82" y="51" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">Lampu LED</text><text x="82" y="69" fill="#b45309" font-size="10" text-anchor="middle">→ Energi Cahaya</text><rect x="180" y="25" width="115" height="60" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="237" y="51" fill="#075985" font-size="11" font-weight="bold" text-anchor="middle">Kipas Angin</text><text x="237" y="69" fill="#0369a1" font-size="10" text-anchor="middle">→ Energi Gerak</text></svg>',
+          options: [
+            { key: "A", text: "Benar, karena semua alat listrik menghasilkan energi yang sama" },
+            { key: "B", text: "Benar, karena energi listrik tidak dapat berubah bentuk" },
+            { key: "C", text: "Tidak tepat, karena lampu terutama menghasilkan cahaya, sedangkan kipas menghasilkan gerak" },
+            { key: "D", text: "Tidak tepat, karena lampu menghasilkan energi kimia, sedangkan kipas menghasilkan energi bunyi" }
+          ],
+          correct: "C",
+          explanation: "Pernyataan tersebut tidak tepat karena meskipun sumber energinya sama-sama listrik, komponen di dalam masing-masing alat mengubah energi listrik menjadi bentuk energi utama yang berbeda (cahaya pada LED dan gerak pada kipas)."
+        },
+        {
+          id: 11,
+          type: "essay",
+          topic: "Variabel dan Hubungan dalam Usaha",
+          context: "Dalam fisika, usaha dipengaruhi oleh gaya dan perpindahan benda.",
+          subQuestions: [
+            {
+              label: "a",
+              prompt: "Sebutkan dua variabel yang memengaruhi besar usaha!",
+              placeholder: "Tuliskan dua variabel yang memengaruhi usaha..."
+            },
+            {
+              label: "b",
+              prompt: "Jelaskan hubungan antara besar gaya, perpindahan, dan usaha!",
+              placeholder: "Jelaskan hubungan matematis dan fisis antara gaya, perpindahan, dan usaha..."
+            },
+            {
+              label: "c",
+              prompt: "Berikan satu contoh peristiwa dalam kehidupan sehari-hari yang menunjukkan hubungan tersebut!",
+              placeholder: "Tuliskan satu contoh nyata di kehidupan sehari-hari..."
+            }
           ],
           rubric: [
             {
@@ -2210,87 +2386,15 @@
         }
       ];
 
-      /* -----------------------------------------------------------------
-         2. STATE APLIKASI (DEFAULT KELAS VIII-A & PASSWORD GURU)
-         ----------------------------------------------------------------- */
-      var TEACHER_PASSWORD = "GURU2026";
-      var TOTAL_SECONDS = 30 * 60;
-      var appState = {
-        student: { nama: "", kelas: "", tanggal: "" },
-        isTeacherMode: false,
-        isGradingUnlocked: false,
-        revealedKeys: {},
-        allKeysRevealed: false,
-        currentIndex: 0,
-        viewMode: "single", // "single" | "all"
-        answers: {},
-        essaySelfScores: { 11: 0, 12: 0, 13: 0, 14: 0, 15: 0 },
-        lastMcScore: 0,
-        remainingSeconds: TOTAL_SECONDS,
-        timerId: null
-      };
-
-      /* -----------------------------------------------------------------
-         3. ELEMEN DOM UTAMA
-         ----------------------------------------------------------------- */
-      var viewIntro = document.getElementById("view-intro");
-      var viewQuiz = document.getElementById("view-quiz");
-      var viewResult = document.getElementById("view-result");
-
-      var identityForm = document.getElementById("identity-form");
-      var inputNama = document.getElementById("input-nama");
-      var inputKelas = document.getElementById("input-kelas");
-      var inputTanggal = document.getElementById("input-tanggal");
-
-      function setDefaultDate() {
-        var now = new Date();
-        var yyyy = now.getFullYear();
-        var mm = String(now.getMonth() + 1).padStart(2, "0");
-        var dd = String(now.getDate()).padStart(2, "0");
-        var isoDate = yyyy + "-" + mm + "-" + dd;
-        inputTanggal.value = isoDate;
-        appState.student.tanggal = isoDate;
-      }
-
-      /* -----------------------------------------------------------------
-         4. CUSTOM MODAL HELPER (PENGGANTI ALERT/CONFIRM)
-         ----------------------------------------------------------------- */
-      function openModal(opts) {
-        var modal = document.getElementById("app-modal");
-        document.getElementById("modal-emoji").textContent = opts.emoji || "⚠️";
-        document.getElementById("modal-title").textContent = opts.title || "Konfirmasi";
-        document.getElementById("modal-text").textContent = opts.text || "";
-
-        var actionsBox = document.getElementById("modal-actions");
-        actionsBox.innerHTML = "";
-
-        (opts.buttons || []).forEach(function (b) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = b.className || "btn btn-outline";
-          btn.textContent = b.label;
-          btn.addEventListener("click", function () {
-            closeModal();
-            if (typeof b.onClick === "function") {
-              b.onClick();
-            }
-          });
-          actionsBox.appendChild(btn);
-        });
-
-        modal.classList.remove("hidden");
-      }
-
-      function closeModal() {
-        document.getElementById("app-modal").classList.add("hidden");
-      }
-
       function verifyTeacherPassword(rawInput) {
         return String(rawInput || "").trim().toUpperCase() === TEACHER_PASSWORD;
       }
 
       function promptTeacherPasswordModal(purposeTitle, purposeDesc, onVerified) {
         var modal = document.getElementById("app-modal");
+        var box = modal.querySelector(".modal-box");
+        box.classList.remove("modal-wide");
+
         document.getElementById("modal-emoji").textContent = "🔐";
         document.getElementById("modal-title").textContent = purposeTitle;
 
@@ -2364,7 +2468,327 @@
       }
 
       /* -----------------------------------------------------------------
-         5. MEMULAI SESI TES (DARI FORM ATAU PRATINJAU GURU KELAS VIII-A)
+         5. TIMER, STATUS JAWABAN & RENDER SOAL INTERAKTIF
+         ----------------------------------------------------------------- */
+      function startCountdownTimer() {
+        if (appState.timerId) {
+          clearInterval(appState.timerId);
+        }
+        updateTimerDisplay();
+        appState.timerId = setInterval(function () {
+          if (appState.remainingSeconds <= 0) {
+            clearInterval(appState.timerId);
+            submitAndShowResults();
+            return;
+          }
+          appState.remainingSeconds--;
+          updateTimerDisplay();
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        var mins = Math.floor(appState.remainingSeconds / 60);
+        var secs = appState.remainingSeconds % 60;
+        var timerText = document.getElementById("hud-timer-text");
+        var timerPill = document.getElementById("hud-timer-pill");
+        if (timerText) {
+          timerText.textContent = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        }
+        if (timerPill) {
+          if (appState.remainingSeconds <= 300) {
+            timerPill.classList.add("urgent");
+          } else {
+            timerPill.classList.remove("urgent");
+          }
+        }
+      }
+
+      function isQuestionAnswered(q) {
+        if (q.type === "mc") {
+          return Boolean(appState.answers[q.id]);
+        }
+        var obj = appState.answers[q.id];
+        if (!obj || typeof obj !== "object") return false;
+        return q.subQuestions.some(function (sq) {
+          return String(obj[sq.label] || "").trim().length > 0;
+        });
+      }
+
+      function countAnsweredQuestions() {
+        return QUIZ_DATA.filter(isQuestionAnswered).length;
+      }
+
+      function buildNavigationPills() {
+        var container = document.getElementById("nav-pills-container");
+        if (!container) return;
+        container.innerHTML = "";
+        QUIZ_DATA.forEach(function (q, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-pill";
+          btn.textContent = String(q.id);
+          btn.title = "Soal " + q.id + " • " + q.topic;
+          btn.addEventListener("click", function () {
+            appState.currentIndex = idx;
+            if (appState.viewMode === "all") {
+              renderQuizWorkspace();
+              var targetCard = document.getElementById("q-card-" + q.id);
+              if (targetCard) {
+                targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            } else {
+              renderQuizWorkspace();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+          container.appendChild(btn);
+        });
+        updateHudStatus();
+      }
+
+      function updateHudStatus() {
+        var activeQ = QUIZ_DATA[appState.currentIndex] || QUIZ_DATA[0];
+        var answeredCount = countAnsweredQuestions();
+
+        var progLabel = document.getElementById("hud-progress-label");
+        var secChip = document.getElementById("hud-section-chip");
+        var ansCountEl = document.getElementById("hud-answered-count");
+        var progFill = document.getElementById("hud-progress-fill");
+
+        if (progLabel) {
+          progLabel.textContent = appState.viewMode === "all"
+            ? "Semua Soal (1–15)"
+            : "Soal " + activeQ.id + " dari " + QUIZ_DATA.length;
+        }
+        if (secChip) {
+          if (activeQ.type === "mc") {
+            secChip.textContent = "Bagian A • Pilihan Ganda";
+            secChip.className = "section-chip";
+          } else {
+            secChip.textContent = "Bagian B • Uraian";
+            secChip.className = "section-chip essay";
+          }
+        }
+        if (ansCountEl) {
+          ansCountEl.textContent = String(answeredCount);
+        }
+        if (progFill) {
+          var pct = Math.round(((appState.currentIndex + 1) / QUIZ_DATA.length) * 100);
+          progFill.style.width = pct + "%";
+        }
+
+        var pills = document.querySelectorAll("#nav-pills-container .nav-pill");
+        pills.forEach(function (pill, idx) {
+          var q = QUIZ_DATA[idx];
+          pill.classList.remove("active", "answered");
+          if (idx === appState.currentIndex && appState.viewMode === "single") {
+            pill.classList.add("active");
+          } else if (isQuestionAnswered(q)) {
+            pill.classList.add("answered");
+          }
+        });
+
+        var toggleViewBtn = document.getElementById("btn-toggle-view-mode");
+        if (toggleViewBtn) {
+          toggleViewBtn.textContent = appState.viewMode === "all"
+            ? "🎯 Mode Satu per Satu"
+            : "📋 Tampilkan Semua Soal";
+        }
+
+        var bottomBar = document.getElementById("quiz-bottom-controls");
+        var prevBtn = document.getElementById("btn-prev-q");
+        var nextBtnText = document.getElementById("btn-next-q-text");
+        var nextBtn = document.getElementById("btn-next-q");
+
+        if (bottomBar) {
+          if (appState.viewMode === "all") {
+            prevBtn.classList.add("hidden");
+            nextBtn.classList.add("hidden");
+            bottomBar.style.justifyContent = "center";
+          } else {
+            prevBtn.classList.remove("hidden");
+            nextBtn.classList.remove("hidden");
+            bottomBar.style.justifyContent = "space-between";
+            prevBtn.disabled = appState.currentIndex === 0;
+            nextBtnText.textContent = appState.currentIndex === QUIZ_DATA.length - 1
+              ? "Selesai & Kumpulkan 📤"
+              : "Selanjutnya ➡️";
+          }
+        }
+      }
+
+      function renderSingleQuestionCardHTML(q) {
+        var isKeyShown = appState.isTeacherMode && (appState.allKeysRevealed || Boolean(appState.revealedKeys[q.id]));
+        var teacherKeyBtnHtml = appState.isTeacherMode
+          ? '<button type="button" class="mode-toggle-btn btn-toggle-single-key" data-qid="' + q.id + '" style="background:#fffbeb; border-color:#f59e0b; color:#b45309;">' +
+              (isKeyShown ? "🙈 Sembunyikan Kunci" : "🔑 Kunci & Pembahasan") +
+            '</button>'
+          : "";
+
+        if (q.type === "mc") {
+          var selectedKey = appState.answers[q.id] || "";
+          var optionsHtml = q.options.map(function (opt) {
+            var isSel = selectedKey === opt.key;
+            var isCorrectOpt = isKeyShown && opt.key === q.correct;
+            var extraStyle = isCorrectOpt ? ' style="border-color:#059669; background:#ecfdf5;"' : "";
+            return (
+              '<button type="button" class="option-card' + (isSel ? " selected" : "") + '" data-qid="' + q.id + '" data-opt="' + opt.key + '"' + extraStyle + '>' +
+                '<span class="option-key">' + opt.key + '</span>' +
+                '<span class="option-label">' + escapeHTML(opt.text) + '</span>' +
+                '<span class="option-check">' + (isCorrectOpt ? "✅" : (isSel ? "●" : "")) + '</span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var keyPanelHtml = isKeyShown
+            ? '<div class="teacher-key-panel">' +
+                '<strong>🔑 Kunci Jawaban: ' + q.correct + '</strong><br>' +
+                '<span>' + escapeHTML(q.explanation) + '</span>' +
+              '</div>'
+            : "";
+
+          return (
+            '<article id="q-card-' + q.id + '" class="question-card animate-in">' +
+              '<div class="q-meta-bar">' +
+                '<span class="q-topic-tag">📘 Bagian A • ' + escapeHTML(q.topic) + '</span>' +
+                '<div style="display:flex; align-items:center; gap:0.5rem;">' +
+                  teacherKeyBtnHtml +
+                  '<span class="q-weight-label">Bobot: 10 Poin</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="q-header-row">' +
+                '<div class="q-number-badge">' + q.id + '</div>' +
+                '<div class="q-stem-text">' + escapeHTML(q.question).replace(/\n/g, "<br>") + '</div>' +
+              '</div>' +
+              (q.svg ? '<div class="svg-illustration-box">' + q.svg + '</div>' : '') +
+              '<div class="options-list">' + optionsHtml + '</div>' +
+              keyPanelHtml +
+            '</article>'
+          );
+        }
+
+        // Essay Card (No. 11 - 15)
+        var userEssay = appState.answers[q.id] || {};
+        var subHtml = q.subQuestions.map(function (sq) {
+          var badgeText = sq.label === "utama" ? "Jawab" : sq.label;
+          var currentVal = userEssay[sq.label] || "";
+          return (
+            '<div class="sub-q-item">' +
+              '<div class="sub-q-prompt">' +
+                '<span class="sub-q-badge">' + escapeHTML(badgeText) + '</span>' +
+                '<span>' + escapeHTML(sq.prompt) + '</span>' +
+              '</div>' +
+              '<textarea class="essay-textarea" data-qid="' + q.id + '" data-sub="' + escapeHTML(sq.label) + '" placeholder="' + escapeHTML(sq.placeholder) + '">' + escapeHTML(currentVal) + '</textarea>' +
+            '</div>'
+          );
+        }).join("");
+
+        var essayKeyHtml = isKeyShown
+          ? '<div class="teacher-key-panel">' +
+              '<strong>📋 Panduan Kunci &amp; Rubrik Penilaian Guru:</strong>' +
+              q.rubric.map(function (rb) {
+                var pfx = rb.label.length === 1 ? "<strong>(" + rb.label + ")</strong> " : "<strong>" + escapeHTML(rb.label) + ":</strong> ";
+                return '<div style="margin-top:0.4rem; white-space:pre-line;">' + pfx + escapeHTML(rb.guide) + '</div>';
+              }).join("") +
+            '</div>'
+          : "";
+
+        return (
+          '<article id="q-card-' + q.id + '" class="question-card animate-in">' +
+            '<div class="q-meta-bar">' +
+              '<span class="q-topic-tag essay-tag">✍️ Bagian B • ' + escapeHTML(q.topic) + '</span>' +
+              '<div style="display:flex; align-items:center; gap:0.5rem;">' +
+                teacherKeyBtnHtml +
+                '<span class="q-weight-label">Rubrik Uraian (Maks. 20 Poin)</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="q-header-row">' +
+              '<div class="q-number-badge essay-badge">' + q.id + '</div>' +
+              '<div class="essay-context-box">' + escapeHTML(q.context).replace(/\n/g, "<br>") + '</div>' +
+            '</div>' +
+            '<div class="sub-questions-stack">' + subHtml + '</div>' +
+            essayKeyHtml +
+          '</article>'
+        );
+      }
+
+      function renderQuizWorkspace() {
+        var target = document.getElementById("questions-render-target");
+        if (!target) return;
+
+        if (appState.viewMode === "all") {
+          var htmlParts = [];
+          QUIZ_DATA.forEach(function (q) {
+            if (q.id === 11) {
+              htmlParts.push(
+                '<div class="section-divider-banner">' +
+                  '<h3>✍️ Bagian B: Soal Uraian Terstruktur (Nomor 11–15)</h3>' +
+                  '<p>Jawablah setiap sub-pertanyaan dengan jelas dan runtut sesuai konsep fisika Usaha dan Energi.</p>' +
+                '</div>'
+              );
+            }
+            htmlParts.push(renderSingleQuestionCardHTML(q));
+          });
+          target.innerHTML = htmlParts.join("");
+        } else {
+          var activeQ = QUIZ_DATA[appState.currentIndex] || QUIZ_DATA[0];
+          target.innerHTML = renderSingleQuestionCardHTML(activeQ);
+        }
+
+        // Bind option selection
+        target.querySelectorAll(".option-card").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var qid = Number(btn.getAttribute("data-qid"));
+            var opt = btn.getAttribute("data-opt");
+            appState.answers[qid] = opt;
+            var qIdx = QUIZ_DATA.findIndex(function (item) { return item.id === qid; });
+            if (qIdx >= 0) appState.currentIndex = qIdx;
+            renderQuizWorkspace();
+          });
+        });
+
+        // Bind essay textarea input
+        target.querySelectorAll(".essay-textarea").forEach(function (ta) {
+          ta.addEventListener("input", function () {
+            var qid = Number(ta.getAttribute("data-qid"));
+            var sub = ta.getAttribute("data-sub");
+            if (!appState.answers[qid] || typeof appState.answers[qid] !== "object") {
+              appState.answers[qid] = {};
+            }
+            appState.answers[qid][sub] = ta.value;
+            var qIdx = QUIZ_DATA.findIndex(function (item) { return item.id === qid; });
+            if (qIdx >= 0) appState.currentIndex = qIdx;
+            updateHudStatus();
+          });
+        });
+
+        // Bind per-question teacher key toggle
+        target.querySelectorAll(".btn-toggle-single-key").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var qid = Number(btn.getAttribute("data-qid"));
+            appState.revealedKeys[qid] = !appState.revealedKeys[qid];
+            renderQuizWorkspace();
+          });
+        });
+
+        updateHudStatus();
+      }
+
+      document.getElementById("btn-toggle-view-mode").addEventListener("click", function () {
+        appState.viewMode = appState.viewMode === "all" ? "single" : "all";
+        renderQuizWorkspace();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("btn-toggle-all-keys").addEventListener("click", function () {
+        if (!appState.isTeacherMode) return;
+        appState.allKeysRevealed = !appState.allKeysRevealed;
+        this.textContent = appState.allKeysRevealed ? "🙈 Tutup Semua Kunci" : "🔑 Buka Semua Kunci";
+        renderQuizWorkspace();
+      });
+
+      /* -----------------------------------------------------------------
+         6. MEMULAI SESI TES (DARI FORM ATAU PRATINJAU GURU)
          ----------------------------------------------------------------- */
       function startQuizSession(isTeacherMode) {
         var namaVal = inputNama.value.trim();
