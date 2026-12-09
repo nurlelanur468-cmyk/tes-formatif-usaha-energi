@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tes Formatif Interaktif: Usaha dan Energi (Kelas VIII)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET (100% SELF-CONTAINED CSS - NO CDN REQUIRED)
+       ===================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --secondary: #0284c7;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(30, 27, 75, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 42%, #ecfdf5 100%);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. ANIMATIONS & TRANSITIONS
+       ===================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .animate-in {
+      animation: slideUpFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =====================================================================
+       3. CUSTOM MODAL & PASSWORD DIALOG (ANTI-ALERT / ANTI-CONFIRM)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      animation: slideUpFade 0.25s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .modal-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--amber-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-text {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      margin-top: 0.35rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pwd-input-wrap {
+      position: relative;
+      margin-top: 0.9rem;
+    }
+
+    .pwd-input {
+      width: 100%;
+      padding: 0.72rem 2.75rem 0.72rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .pwd-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .pwd-eye-btn {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0.25rem;
+      color: var(--text-muted);
+    }
+
+    .pwd-error-msg {
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose);
+      background: var(--rose-light);
+      border: 1px solid var(--rose-border);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .teacher-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
+    }
+
+    .teacher-key-panel {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.88rem;
+    }
+
+    .teacher-key-panel strong {
+      color: #92400e;
+    }
+
+    /* =====================================================================
+       4. BUTTONS & FORM CONTROLS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-body);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .btn-soft-indigo {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+
+    .btn-soft-indigo:hover:not(:disabled) {
+      background: #e0e7ff;
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .btn-soft-emerald:hover:not(:disabled) {
+      background: #d1fae5;
+    }
+
+    /* =====================================================================
+       5. VIEW 1: INTRO / WELCOME & IDENTITY CARD (KELAS VIII)
+       ===================================================================== */
+    .intro-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+
+    .intro-hero {
+      background: linear-gradient(135deg, #312e81 0%, #2563eb 52%, #059669 100%);
+      color: #ffffff;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      right: -20px;
+      top: -15px;
+      width: 230px;
+      height: 230px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #e0e7ff;
+      margin-top: 0.55rem;
+      max-width: 560px;
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .hero-stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    .intro-body {
+      padding: 1.75rem;
+    }
+
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .info-callout {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-body);
+    }
+
+    .info-callout ul {
+      margin-left: 1.2rem;
+      margin-top: 0.35rem;
+    }
+
+    .info-callout li {
+      margin-bottom: 0.2rem;
+    }
+
+    .intro-cta-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 560px) {
+      .intro-cta-group {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    /* =====================================================================
+       6. VIEW 2: QUIZ WORKSPACE & STICKY HUD HEADER
+       ===================================================================== */
+    .quiz-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .student-badge-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .progress-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-main-label {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .section-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .section-chip.essay {
+      background: var(--emerald-light);
+      color: var(--emerald);
+    }
+
+    .student-sub-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .xp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 10px;
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .timer-pill.urgent {
+      background: var(--rose);
+      animation: pulseUrgent 1s infinite;
+    }
+
+    .mode-toggle-btn {
+      padding: 0.42rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-toggle-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5 0%, #0284c7 50%, #10b981 100%);
+      transition: width 0.3s ease;
+    }
+
+    .nav-strip-wrapper {
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .legend-dots {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(30px, 1fr));
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav-pill {
+      height: 32px;
+      min-width: 30px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-body);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-pill.answered {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Main Quiz Container */
+    .quiz-main-area {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .question-card {
+        padding: 2rem;
+      }
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .q-topic-tag.essay-tag {
+      background: var(--emerald-light);
+      color: var(--emerald);
+    }
+
+    .q-weight-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-header-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .q-number-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .q-number-badge.essay-badge {
+      background: var(--emerald);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+    }
+
+    .q-stem-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .svg-illustration-box {
+      margin: 1.25rem 0;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-illustration-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      max-height: 125px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-card:hover {
+      border-color: #818cf8;
+      background: #f8fafc;
+      transform: translateX(3px);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+    }
+
+    .option-key {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text-body);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .option-card.selected .option-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-label {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .option-check {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Essay Question Styling */
+    .essay-context-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #14532d;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .sub-questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .sub-q-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .sub-q-prompt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+    }
+
+    .sub-q-badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+    }
+
+    /* Bottom Quiz Footer Nav */
+    .quiz-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .section-divider-banner {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.5rem;
+      border-radius: var(--radius-lg);
+      margin: 2rem 0 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-divider-banner h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .section-divider-banner p {
+      font-size: 0.85rem;
+      color: #d1fae5;
+      margin-top: 0.2rem;
+    }
+
+    /* =====================================================================
+       7. VIEW 3: RESULTS, FEEDBACK & RUBRIC REPORT
+       ===================================================================== */
+    .result-shell {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    .result-action-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-hero-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .report-top-gradient {
+      background: linear-gradient(135deg, #312e81 0%, #1d4ed8 55%, #059669 100%);
+      color: #ffffff;
+      padding: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .report-student-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .meta-cell-label {
+      font-size: 0.72rem;
+      color: #c7d2fe;
+    }
+
+    .meta-cell-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .score-card-white {
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.75rem;
+      text-align: center;
+      min-width: 210px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-big-number {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary);
+      margin: 0.35rem 0;
+    }
+
+    .predicate-badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .report-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-color);
+      background: #f8fafc;
+    }
+
+    @media (min-width: 640px) {
+      .report-metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-box {
+      padding: 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+
+    .review-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .review-letter-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-letter-box.emerald {
+      background: var(--emerald);
+    }
+
+    .review-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-color);
+      padding: 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.correct {
+      border-color: var(--emerald-border);
+    }
+
+    .review-card.wrong {
+      border-color: var(--rose-border);
+    }
+
+    .review-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 0.9rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .review-compare-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-box {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .compare-box.user-ok {
+      background: var(--emerald-light);
+      border-color: var(--emerald-border);
+    }
+
+    .compare-box.user-bad {
+      background: var(--rose-light);
+      border-color: var(--rose-border);
+    }
+
+    .compare-box.key-box {
+      background: var(--primary-light);
+      border-color: #c7d2fe;
+    }
+
+    .explanation-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    /* =====================================================================
+       7B. VIEW 4: DASHBOARD REKAPAN JAWABAN SISWA (MODE GURU)
+       ===================================================================== */
+    .recap-shell {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    .recap-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #065f46 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.5rem;
+    }
+
+    .recap-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .recap-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .recap-stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recap-toolbar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recap-tab-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .recap-tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .recap-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .recap-table-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 820px;
+    }
+
+    .recap-table th {
+      background: #f8fafc;
+      color: var(--text-body);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .recap-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .recap-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .essay-class-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .essay-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .essay-sub-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .student-code-box {
+      background: #f8fafc;
+      border: 1.5px dashed #818cf8;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-top: 1.15rem;
+    }
+
+    .code-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: #ffffff;
+      resize: vertical;
+      margin-top: 0.5rem;
+    }
+
+    .modal-box.modal-wide {
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    /* =====================================================================
+       8. PRINT STYLESHEET (RAPI SAAT DICETAK / SIMPAN PDF)
+       ===================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .review-card, .report-hero-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .report-top-gradient {
+        background: #1e1b4b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div id="app-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-emoji" id="modal-emoji">⚠️</div>
+        <div>
+          <h3 class="modal-title" id="modal-title">Konfirmasi</h3>
+          <p class="modal-text" id="modal-text">Pesan konfirmasi.</p>
+        </div>
+      </div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       VIEW 1: HALAMAN SELAMAT DATANG & IDENTITAS PESERTA DIDIK (KELAS VIII)
+       =================================================================== -->
+  <main id="view-intro" class="intro-wrapper">
+    <div class="intro-card animate-in">
+      <div class="intro-hero">
+        <!-- Decorative Physics Atom & Wave SVG -->
+        <svg class="hero-bg-svg" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="16" fill="white"/>
+          <ellipse cx="100" cy="100" rx="82" ry="30" transform="rotate(30 100 100)" stroke="white" stroke-width="5"/>
+          <ellipse cx="100" cy="100" rx="82" ry="30" transform="rotate(-30 100 100)" stroke="white" stroke-width="5"/>
+          <ellipse cx="100" cy="100" rx="82" ry="30" transform="rotate(90 100 100)" stroke="white" stroke-width="5"/>
+        </svg>
+
+        <div class="hero-pill">⚡ IPA SMP • Kelas VIII • Kurikulum &amp; Desain Pembelajaran MIPA</div>
+        <h1 class="hero-title">Tes Formatif: Usaha dan Energi</h1>
+        <p class="hero-subtitle">
+          Evaluasi pemahaman IPA Kelas VIII tentang konsep usaha, energi potensial gravitasi, energi kinetik, dan transformasi energi melalui kuis interaktif berilustrasi.
+        </p>
+
+        <div class="hero-stats-grid">
+          <div class="hero-stat-box">
+            <div class="hero-stat-label">⏱️ Alokasi Waktu</div>
+            <div class="hero-stat-value">30 Menit</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-label">📝 Total Soal</div>
+            <div class="hero-stat-value">15 Soal</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-label">🏫 Jenjang / Kelas</div>
+            <div class="hero-stat-value">Kelas VIII</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-body">
+        <h2 class="section-heading">🪪 Identitas Peserta Didik</h2>
+        <p class="section-desc">Isi nama lengkap dan kelasmu di bawah ini untuk memulai tes formatif.</p>
+
+        <form id="identity-form" class="form-grid">
+          <div class="form-group">
+            <label for="input-nama">Nama Lengkap *</label>
+            <input type="text" id="input-nama" class="form-input" value="" placeholder="Masukkan nama lengkap kamu" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="input-kelas">Kelas *</label>
+              <input type="text" id="input-kelas" class="form-input" value="" placeholder="Contoh: VIII-A" required>
+            </div>
+            <div class="form-group">
+              <label for="input-tanggal">Tanggal *</label>
+              <input type="date" id="input-tanggal" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>📌 Struktur &amp; Aturan Tes Formatif (Kelas VIII):</strong>
+            <ul>
+              <li><strong>Bagian A (No. 1–10):</strong> Pilihan ganda berilustrasi diagram fisika (10 poin per soal, penilaian otomatis).</li>
+              <li><strong>Bagian B (No. 11–15):</strong> Uraian terstruktur (sub-pertanyaan a, b, c) dengan rubrik penilaian guru.</li>
+              <li>Kamu dapat berpindah bebas antar nomor 1–15 atau beralih ke mode tampilkan semua soal kapan saja.</li>
+            </ul>
+          </div>
+
+          <div class="intro-cta-group">
+            <button type="submit" class="btn btn-primary">
+              <span>🚀 Mulai Tes Formatif Sekarang</span>
+            </button>
+            <button type="button" id="btn-teacher-preview" class="btn btn-soft-emerald">
+              <span>🔒 Mode Guru (Pratinjau &amp; Kunci)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================
+       VIEW 2: HALAMAN PENGERJAAN SOAL INTERAKTIF
+       =================================================================== -->
+  <div id="view-quiz" class="quiz-shell hidden">
+    <!-- Sticky Header HUD -->
+    <header class="quiz-topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-row-1">
+          <div class="student-badge-area">
+            <div class="brand-icon-box">⚡</div>
+            <div>
+              <div class="progress-title-line">
+                <span class="progress-main-label" id="hud-progress-label">Soal 1 dari 15</span>
+                <span class="section-chip" id="hud-section-chip">Bagian A • Pilihan Ganda</span>
+              </div>
+              <div class="student-sub-line" id="hud-student-meta">Peserta Didik • Kelas VIII-A</div>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <span id="hud-teacher-badge" class="teacher-badge-pill hidden">👩‍🏫 MODE GURU AKTIF</span>
+            <div class="xp-pill" title="Jumlah soal yang sudah terisi">
+              <span>✅ Terjawab <strong id="hud-answered-count">0</strong> / 15</span>
+            </div>
+            <button type="button" id="btn-open-recap-hud" class="mode-toggle-btn hidden" style="background:#eef2ff; border-color:#818cf8; color:#4338ca;">
+              📊 Rekapan Siswa (<span id="hud-recap-count">0</span>)
+            </button>
+            <button type="button" id="btn-toggle-all-keys" class="mode-toggle-btn hidden" style="background:#fffbeb; border-color:#f59e0b; color:#b45309;">
+              🔑 Buka Semua Kunci
+            </button>
+            <button type="button" id="btn-toggle-view-mode" class="mode-toggle-btn" title="Ubah tampilan satu per satu atau semua soal sekaligus">
+              📋 Tampilkan Semua Soal
+            </button>
+            <div class="timer-pill" id="hud-timer-pill">
+              <span>⏱️</span>
+              <span id="hud-timer-text">30:00</span>
+            </div>
+            <button type="button" id="btn-exit-teacher" class="mode-toggle-btn hidden" style="background:#fff1f2; border-color:#fecdd3; color:#e11d48;">
+              🚪 Keluar Mode Guru
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="progress-track">
+          <div class="progress-fill" id="hud-progress-fill" style="width: 6.67%;"></div>
+        </div>
+
+        <!-- Quick Navigation Pills 1..15 -->
+        <div class="nav-strip-wrapper">
+          <div class="nav-legend-row">
+            <span><strong>Navigasi Cepat (Nomor 1–15):</strong></span>
+            <div class="legend-dots">
+              <span class="legend-item"><i class="dot" style="background:#4f46e5;"></i> Aktif</span>
+              <span class="legend-item"><i class="dot" style="background:#059669;"></i> Terjawab</span>
+              <span class="legend-item"><i class="dot" style="background:#cbd5e1;"></i> Kosong</span>
+            </div>
+          </div>
+          <div class="nav-pills-grid" id="nav-pills-container">
+            <!-- 15 buttons rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Question Workspace -->
+    <main class="quiz-main-area">
+      <div id="questions-render-target">
+        <!-- Active question or all 15 questions rendered here by JS -->
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="quiz-bottom-bar no-print" id="quiz-bottom-controls">
+        <button type="button" id="btn-prev-q" class="btn btn-outline">
+          <span>⬅️ Sebelumnya</span>
+        </button>
+
+        <button type="button" id="btn-submit-quiz" class="btn btn-soft-emerald">
+          <span>📤 Selesai &amp; Kumpulkan Jawaban</span>
+        </button>
+
+        <button type="button" id="btn-next-q" class="btn btn-primary">
+          <span id="btn-next-q-text">Selanjutnya ➡️</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       VIEW 3: HALAMAN HASIL, PEMBAHASAN & RUBRIK PENILAIAN
+       =================================================================== -->
+  <div id="view-result" class="result-shell hidden">
+    <div class="result-action-bar no-print">
+      <div style="font-size:0.9rem; font-weight:600; color:var(--text-body);">
+        🎉 Selamat! Tes formatif Kelas VIII telah selesai dikerjakan dan direkap otomatis.
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" id="btn-restart-quiz" class="btn btn-outline">
+          <span>🔄 Ulangi Tes</span>
+        </button>
+        <button type="button" id="btn-print-pdf" class="btn btn-primary">
+          <span>🖨️ Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Report Summary Card -->
+    <section class="report-hero-card animate-in">
+      <div class="report-top-gradient">
+        <div style="flex:1; min-width:260px;">
+          <div class="hero-pill">📊 Laporan Hasil Tes Formatif • Kelas VIII</div>
+          <h1 style="font-size:1.75rem; font-weight:800; line-height:1.2;">Usaha dan Energi</h1>
+          <p style="font-size:0.9rem; color:#e0e7ff; margin-top:0.25rem;">
+            Mata Pelajaran: IPA Kelas VIII • Kurikulum dan Desain Pembelajaran MIPA
+          </p>
+
+          <div class="report-student-meta">
+            <div>
+              <div class="meta-cell-label">Nama Peserta Didik</div>
+              <div class="meta-cell-val" id="res-student-name">-</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">Kelas</div>
+              <div class="meta-cell-val" id="res-student-class">-</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">Tanggal Pengerjaan</div>
+              <div class="meta-cell-val" id="res-student-date">-</div>
+            </div>
+          </div>
+
+          <!-- Kode Rekapan Siswa untuk Dikirim ke Guru -->
+          <div class="student-code-box no-print" style="background:rgba(255,255,255,0.95); color:var(--text-main);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <div>
+                <div style="font-size:0.84rem; font-weight:800; color:var(--primary-dark);">📲 Kode Rekapan Jawaban (PG + Seluruh Uraian 11–15)</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">Jawabanmu otomatis tersimpan di rekapan perangkat ini. Jika mengerjakan dari HP sendiri, salin kode ini dan kirim ke guru!</div>
+              </div>
+              <button type="button" id="btn-copy-student-code" class="btn btn-soft-indigo" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+                <span>📋 Salin Kode untuk Guru</span>
+              </button>
+            </div>
+            <textarea id="res-student-code-text" class="code-textarea" readonly></textarea>
+            <div id="copy-code-feedback" class="hidden" style="font-size:0.78rem; font-weight:700; color:var(--emerald); margin-top:0.35rem;">
+              ✅ Kode rekapan lengkap (PG + Uraian No. 11–15) berhasil disalin!
+            </div>
+          </div>
+        </div>
+
+        <div class="score-card-white">
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.05em;">
+            Skor Bagian A (PG)
+          </div>
+          <div class="score-big-number" id="res-total-score">0</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">dari maksimal 100 poin</div>
+          <div class="predicate-badge" id="res-predicate-badge" style="background:#ecfdf5; color:#059669;">
+            Sangat Baik
+          </div>
+        </div>
+      </div>
+
+      <div class="report-metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">PG Benar</div>
+          <div class="metric-val" style="color:var(--emerald);" id="res-mc-correct">0 / 10</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">PG Salah / Kosong</div>
+          <div class="metric-val" style="color:var(--rose);" id="res-mc-wrong">0 / 10</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Uraian Terisi</div>
+          <div class="metric-val" style="color:var(--primary);" id="res-essay-done">0 / 5</div>
+        </div>
+        <div class="metric-box" style="border-right:none;">
+          <div class="metric-label">Durasi Pengerjaan</div>
+          <div class="metric-val" style="color:var(--text-main);" id="res-duration">00:00</div>
+        </div>
+      </div>
+
+      <!-- Kalkulator Nilai Gabungan (Terkunci Password Guru) -->
+      <div id="combined-score-panel" style="padding:1.25rem 1.75rem; background:#ffffff; border-top:1px solid var(--border-color); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div style="flex:1; min-width:240px;">
+          <div style="font-size:0.82rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.03em;">🧮 Kalkulator Nilai Gabungan (PG 60% + Uraian 40%)</div>
+          <p id="grading-lock-hint" style="font-size:0.84rem; color:var(--text-muted); margin-top:0.15rem;">
+            🔒 Input skor rubrik uraian (No. 11–15) terkunci untuk menjaga validitas nilai. Guru dapat membuka kunci penilaian dengan password guru.
+          </p>
+          <div style="margin-top:0.55rem;" class="no-print">
+            <button type="button" id="btn-unlock-grading" class="btn btn-soft-indigo" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+              <span>🔑 Verifikasi Password Guru untuk Input Skor Uraian</span>
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.85rem; background:var(--primary-light); border:1.5px solid #c7d2fe; padding:0.65rem 1.1rem; border-radius:14px;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">Skor Uraian: <strong id="res-essay-pts">0</strong>/100</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--primary-dark);">Nilai Akhir Gabungan: <span id="res-combined-score" style="font-size:1.3rem;">0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section A Review -->
+    <div class="review-section-header">
+      <div class="review-letter-box">A</div>
+      <div>
+        <h2 style="font-size:1.2rem; font-weight:800; color:var(--text-main);">Pembahasan Pilihan Ganda (Nomor 1–10)</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Perbandingan jawabanmu dengan kunci jawaban benar beserta pembahasan konsepnya.</p>
+      </div>
+    </div>
+    <div id="result-mc-list"></div>
+
+    <!-- Section B Review -->
+    <div class="review-section-header">
+      <div class="review-letter-box emerald">B</div>
+      <div>
+        <h2 style="font-size:1.2rem; font-weight:800; color:var(--text-main);">Evaluasi &amp; Rubrik Uraian (Nomor 11–15)</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Bandingkan jawaban uraianmu dengan panduan kunci jawaban guru di sebelah kanan.</p>
+      </div>
+    </div>
+    <div id="result-essay-list"></div>
+  </div>
+
+  <!-- ===================================================================
+       VIEW 4: DASHBOARD REKAPAN JAWABAN SISWA (KHUSUS MODE GURU)
+       =================================================================== -->
+  <div id="view-recap" class="recap-shell hidden">
+    <div class="recap-banner">
+      <div style="flex:1; min-width:260px;">
+        <div class="hero-pill">👩‍🏫 Dashboard Mode Guru • Password Terverifikasi</div>
+        <h1 style="font-size:1.65rem; font-weight:800; line-height:1.2;">Rekapan Jawaban Siswa (PG &amp; Uraian)</h1>
+        <p style="font-size:0.88rem; color:#e0e7ff; margin-top:0.3rem;">
+          Kelola nilai pilihan ganda, baca seluruh jawaban uraian siswa (No. 11–15 sub a, b, c), input skor rubrik, dan ekspor ke Excel (.csv).
+        </p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;" class="no-print">
+        <button type="button" id="btn-back-to-teacher-quiz" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#ffffff; border-color:rgba(255,255,255,0.35);">
+          <span>⬅️ Kembali ke Soal &amp; Kunci</span>
+        </button>
+        <button type="button" id="btn-open-import-modal" class="btn btn-emerald">
+          <span>📥 Impor Kode Siswa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistik Ringkas Kelas -->
+    <div class="recap-stats-grid">
+      <div class="recap-stat-card">
+        <div class="metric-label">Total Peserta Didik</div>
+        <div class="metric-val" style="color:var(--primary); font-size:1.5rem;" id="recap-stat-total">0 Siswa</div>
+      </div>
+      <div class="recap-stat-card">
+        <div class="metric-label">Rata-rata Skor PG</div>
+        <div class="metric-val" style="color:var(--secondary); font-size:1.5rem;" id="recap-stat-avg-mc">0</div>
+      </div>
+      <div class="recap-stat-card">
+        <div class="metric-label">Rata-rata Nilai Akhir</div>
+        <div class="metric-val" style="color:var(--emerald); font-size:1.5rem;" id="recap-stat-avg-final">0</div>
+      </div>
+      <div class="recap-stat-card">
+        <div class="metric-label">Nilai Akhir Tertinggi</div>
+        <div class="metric-val" style="color:var(--amber); font-size:1.5rem;" id="recap-stat-max">0</div>
+      </div>
+    </div>
+
+    <!-- Toolbar Filter, Tab Tampilan & Ekspor -->
+    <div class="recap-toolbar no-print">
+      <div class="recap-tab-group">
+        <button type="button" id="tab-recap-table" class="recap-tab-btn active">📋 Tabel Rekapan Nilai</button>
+        <button type="button" id="tab-recap-essays" class="recap-tab-btn">✍️ Lihat Semua Jawaban Uraian Kelas</button>
+      </div>
+
+      <div style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="recap-search-input" class="form-input" style="padding:0.48rem 0.75rem; font-size:0.85rem; width:190px;" placeholder="🔍 Cari nama siswa...">
+        <select id="recap-class-filter" class="form-input" style="padding:0.48rem 0.75rem; font-size:0.85rem; width:145px;">
+          <option value="ALL">Semua Kelas</option>
+        </select>
+        <button type="button" id="btn-export-csv" class="btn btn-soft-emerald" style="padding:0.5rem 0.9rem; font-size:0.84rem;">
+          <span>📥 Unduh Rekapan Excel (CSV)</span>
+        </button>
+        <button type="button" id="btn-print-recap" class="btn btn-outline" style="padding:0.5rem 0.85rem; font-size:0.84rem;">
+          <span>🖨️ Cetak</span>
+        </button>
+        <button type="button" id="btn-clear-all-recap" class="btn btn-outline" style="padding:0.5rem 0.85rem; font-size:0.84rem; color:var(--rose); border-color:var(--rose-border);">
+          <span>🗑️ Reset Data</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kontainer Tab 1: Tabel Rekapan Siswa -->
+    <div id="recap-table-container"></div>
+
+    <!-- Kontainer Tab 2: Semua Jawaban Uraian Kelas -->
+    <div id="recap-essays-container" class="hidden"></div>
+  </div>
+
+  <footer class="app-footer no-print">
+    Tes Formatif Interaktif IPA Kelas VIII: Usaha dan Energi • Modul Ajar Kurikulum &amp; Desain Pembelajaran MIPA
+  </footer>
+
+  <!-- ===================================================================
+       JAVASCRIPT VANILLA ENGINE (100% SELF-CONTAINED & IMMEDIATE RENDER)
+       =================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------------------
+         2. STATE APLIKASI (DEFAULT KELAS VIII & REKAPAN SISWA)
+         ----------------------------------------------------------------- */
+      var TEACHER_PASSWORD = "GURU2026";
+      var STORAGE_KEY = "tes_formatif_usaha_energi_recap_v2";
+      var TOTAL_SECONDS = 30 * 60;
+      var appState = {
+        student: { nama: "", kelas: "", tanggal: "" },
+        isTeacherMode: false,
+        isGradingUnlocked: false,
+        revealedKeys: {},
+        allKeysRevealed: false,
+        currentIndex: 0,
+        viewMode: "single", // "single" | "all"
+        recapTab: "table", // "table" | "essays"
+        answers: {},
+        essaySelfScores: { 11: 0, 12: 0, 13: 0, 14: 0, 15: 0 },
+        lastMcScore: 0,
+        currentSubmissionId: null,
+        remainingSeconds: TOTAL_SECONDS,
+        timerId: null
+      };
+
+      /* -----------------------------------------------------------------
+         3. ELEMEN DOM UTAMA & PENYIMPANAN REKAPAN (PG + URAIAN LENGKAP)
+         ----------------------------------------------------------------- */
+      var viewIntro = document.getElementById("view-intro");
+      var viewQuiz = document.getElementById("view-quiz");
+      var viewResult = document.getElementById("view-result");
+      var viewRecap = document.getElementById("view-recap");
+
+      var identityForm = document.getElementById("identity-form");
+      var inputNama = document.getElementById("input-nama");
+      var inputKelas = document.getElementById("input-kelas");
+      var inputTanggal = document.getElementById("input-tanggal");
+
+      function loadRecapRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveRecapRecords(records) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (err) {
+          // Ignore storage quota issues safely
+        }
+        updateRecapBadgeCounter();
+      }
+
+      function updateRecapBadgeCounter() {
+        var countEl = document.getElementById("hud-recap-count");
+        if (countEl) {
+          countEl.textContent = String(loadRecapRecords().length);
+        }
+      }
+
+      function buildNormalizedEssayAnswers(rawAnswers) {
+        var normalized = {};
+        var essayQuestions = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+        essayQuestions.forEach(function (q) {
+          var src = (rawAnswers && rawAnswers[q.id] && typeof rawAnswers[q.id] === "object") ? rawAnswers[q.id] : {};
+          normalized[q.id] = {};
+          q.subQuestions.forEach(function (sq) {
+            normalized[q.id][sq.label] = String(src[sq.label] || "");
+          });
+        });
+        return normalized;
+      }
+
+      function buildNormalizedMcAnswers(rawAnswers) {
+        var mc = {};
+        for (var i = 1; i <= 10; i++) {
+          mc[i] = (rawAnswers && typeof rawAnswers[i] === "string") ? rawAnswers[i] : "";
+        }
+        return mc;
+      }
+
+      function countFilledEssayQuestionsFromObj(essayObj) {
+        var essayQuestions = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+        var filled = 0;
+        essayQuestions.forEach(function (q) {
+          var item = (essayObj && essayObj[q.id]) || {};
+          var hasText = q.subQuestions.some(function (sq) {
+            return String(item[sq.label] || "").trim().length > 0;
+          });
+          if (hasText) filled++;
+        });
+        return filled;
+      }
+
+      function computeEssayTotalPoints(scoresObj) {
+        var total = 0;
+        [11, 12, 13, 14, 15].forEach(function (id) {
+          total += Number((scoresObj && scoresObj[id]) || 0);
+        });
+        return total;
+      }
+
+      function computeFinalGrade(mcScore, essayPoints) {
+        return Math.round((Number(mcScore || 0) * 0.6) + (Number(essayPoints || 0) * 0.4));
+      }
+
+      function encodeSubmissionCode(record) {
+        try {
+          var payload = {
+            v: 2,
+            id: record.id,
+            nama: record.nama,
+            kelas: record.kelas,
+            tanggal: record.tanggal,
+            submittedAt: record.submittedAt,
+            duration: record.duration,
+            mcCorrect: record.mcCorrect,
+            mcScore: record.mcScore,
+            mcAnswers: record.mcAnswers,
+            essayAnswers: record.essayAnswers,
+            essayScores: record.essayScores,
+            essayGraded: record.essayGraded
+          };
+          var jsonStr = JSON.stringify(payload);
+          var utf8Bytes = new TextEncoder().encode(jsonStr);
+          var binStr = "";
+          for (var i = 0; i < utf8Bytes.length; i++) {
+            binStr += String.fromCharCode(utf8Bytes[i]);
+          }
+          return "TFUE2:" + btoa(binStr);
+        } catch (e) {
+          return "TFUE2_JSON:" + JSON.stringify(record);
+        }
+      }
+
+      function decodeSubmissionCode(rawText) {
+        var clean = String(rawText || "").trim();
+        if (!clean) {
+          throw new Error("Kode kosong.");
+        }
+        var parsed = null;
+        if (clean.indexOf("TFUE2:") === 0) {
+          var b64 = clean.slice(6).trim();
+          var binStr = atob(b64);
+          var bytes = new Uint8Array(binStr.length);
+          for (var i = 0; i < binStr.length; i++) {
+            bytes[i] = binStr.charCodeAt(i);
+          }
+          var jsonStr = new TextDecoder().decode(bytes);
+          parsed = JSON.parse(jsonStr);
+        } else if (clean.indexOf("TFUE2_JSON:") === 0) {
+          parsed = JSON.parse(clean.slice(11).trim());
+        } else {
+          parsed = JSON.parse(clean);
+        }
+
+        if (!parsed || typeof parsed !== "object" || !parsed.nama) {
+          throw new Error("Format kode rekapan tidak valid.");
+        }
+
+        var mcAnswers = buildNormalizedMcAnswers(parsed.mcAnswers || parsed.answers || {});
+        var mcCorrect = 0;
+        QUIZ_DATA.forEach(function (q) {
+          if (q.type === "mc" && mcAnswers[q.id] === q.correct) {
+            mcCorrect++;
+          }
+        });
+        var mcScore = mcCorrect * 10;
+        var essayAnswers = buildNormalizedEssayAnswers(parsed.essayAnswers || parsed.answers || {});
+        var essayScores = {
+          11: Number((parsed.essayScores && parsed.essayScores[11]) || 0),
+          12: Number((parsed.essayScores && parsed.essayScores[12]) || 0),
+          13: Number((parsed.essayScores && parsed.essayScores[13]) || 0),
+          14: Number((parsed.essayScores && parsed.essayScores[14]) || 0),
+          15: Number((parsed.essayScores && parsed.essayScores[15]) || 0)
+        };
+        var essayPoints = computeEssayTotalPoints(essayScores);
+
+        return {
+          id: parsed.id || ("IMP-" + Date.now() + "-" + Math.floor(Math.random() * 1000)),
+          nama: String(parsed.nama || "Siswa").trim(),
+          kelas: String(parsed.kelas || "-").trim(),
+          tanggal: String(parsed.tanggal || new Date().toISOString().slice(0, 10)),
+          submittedAt: String(parsed.submittedAt || new Date().toLocaleString("id-ID")),
+          duration: String(parsed.duration || "-"),
+          mcCorrect: mcCorrect,
+          mcScore: mcScore,
+          mcAnswers: mcAnswers,
+          essayAnswers: essayAnswers,
+          essayScores: essayScores,
+          essayPoints: essayPoints,
+          finalScore: computeFinalGrade(mcScore, essayPoints),
+          essayGraded: Boolean(parsed.essayGraded)
+        };
+      }
+
+      function upsertRecapRecord(record) {
+        var records = loadRecapRecords();
+        var idx = records.findIndex(function (r) { return r.id === record.id; });
+        if (idx >= 0) {
+          records[idx] = record;
+        } else {
+          records.unshift(record);
+        }
+        saveRecapRecords(records);
+      }
+
+      function setDefaultDate() {
+        var now = new Date();
+        var yyyy = now.getFullYear();
+        var mm = String(now.getMonth() + 1).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var isoDate = yyyy + "-" + mm + "-" + dd;
+        inputTanggal.value = isoDate;
+        appState.student.tanggal = isoDate;
+      }
+
+      /* -----------------------------------------------------------------
+         4. CUSTOM MODAL HELPER (PENGGANTI ALERT/CONFIRM)
+         ----------------------------------------------------------------- */
+      function openModal(opts) {
+        var modal = document.getElementById("app-modal");
+        var box = modal.querySelector(".modal-box");
+        if (opts.wide) {
+          box.classList.add("modal-wide");
+        } else {
+          box.classList.remove("modal-wide");
+        }
+
+        document.getElementById("modal-emoji").textContent = opts.emoji || "⚠️";
+        document.getElementById("modal-title").textContent = opts.title || "Konfirmasi";
+        var textEl = document.getElementById("modal-text");
+        if (opts.html) {
+          textEl.innerHTML = opts.html;
+        } else {
+          textEl.textContent = opts.text || "";
+        }
+
+        var actionsBox = document.getElementById("modal-actions");
+        actionsBox.innerHTML = "";
+
+        (opts.buttons || []).forEach(function (b) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = b.className || "btn btn-outline";
+          btn.textContent = b.label;
+          btn.addEventListener("click", function () {
+            if (!b.keepOpen) {
+              closeModal();
+            }
+            if (typeof b.onClick === "function") {
+              b.onClick();
+            }
+          });
+          actionsBox.appendChild(btn);
+        });
+
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        var modal = document.getElementById("app-modal");
+        modal.querySelector(".modal-box").classList.remove("modal-wide");
+        modal.classList.add("hidden");
+      }
+          ],
+          rubric: [
+            {
+              label: "a",
+              guide: "Dua variabel utama yang memengaruhi besar usaha adalah Gaya (F) dan Perpindahan benda (s) yang searah dengan gaya."
+            },
+            {
+              label: "b",
+              guide: "Besar usaha (W) berbanding lurus dengan besar gaya (F) dan perpindahan (s), dirumuskan W = F × s. Semakin besar gaya atau semakin jauh perpindahan searah gaya, semakin besar pula usahanya."
+            },
+            {
+              label: "c",
+              guide: "Contoh: Mendorong troli belanja di supermarket sejauh 5 meter; mendorong meja hingga bergeser; atau mengangkat kardus dari lantai ke atas meja."
+            }
+          ]
+        },
+        {
+          id: 12,
+          type: "essay",
+          topic: "Analisis Peristiwa Usaha",
+          context: "Perhatikan empat peristiwa berikut!\n1) Andi mendorong tembok dengan kuat, tetapi tembok tidak bergerak.\n2) Budi membawa tas sambil berjalan mendatar.\n3) Citra mendorong meja sehingga meja berpindah searah dengan gaya dorongnya.\n4) Deni mengangkat ember dari sumur hingga ember bergerak ke atas.\nBerdasarkan peristiwa tersebut, jawablah pertanyaan berikut!",
+          subQuestions: [
+            {
+              label: "a",
+              prompt: "Peristiwa mana saja yang menghasilkan usaha oleh gaya yang diberikan?",
+              placeholder: "Sebutkan nomor dan keterangan peristiwa yang menghasilkan usaha..."
+            },
+            {
+              label: "b",
+              prompt: "Peristiwa mana saja yang tidak menghasilkan usaha oleh gaya yang diberikan?",
+              placeholder: "Sebutkan nomor dan keterangan peristiwa yang tidak menghasilkan usaha..."
+            },
+            {
+              label: "c",
+              prompt: "Jelaskan alasanmu berdasarkan hubungan antara gaya dan perpindahan!",
+              placeholder: "Jelaskan alasan ilmiah untuk masing-masing peristiwa..."
+            }
+          ],
+          rubric: [
+            {
+              label: "a",
+              guide: "Peristiwa yang menghasilkan usaha adalah peristiwa nomor 3 (Citra mendorong meja) dan nomor 4 (Deni mengangkat ember)."
+            },
+            {
+              label: "b",
+              guide: "Peristiwa yang tidak menghasilkan usaha (W = 0) adalah peristiwa nomor 1 (Andi mendorong tembok) dan nomor 2 (Budi membawa tas sambil berjalan mendatar)."
+            },
+            {
+              label: "c",
+              guide: "Pada peristiwa 3 dan 4, benda mengalami perpindahan yang searah dengan gaya dorong/angkat. Pada peristiwa 1, tembok tidak berpindah (s = 0), sehingga W = 0. Pada peristiwa 2, gaya angkat ke atas tegak lurus (90°) dengan arah jalan mendatar, sehingga W = 0."
+            }
+          ]
+        },
+        {
+          id: 13,
+          type: "essay",
+          topic: "Energi Potensial & Energi Kinetik",
+          context: "Perhatikan dua peristiwa berikut!\n• Sebuah batu berada di atas bukit.\n• Sebuah bola menggelinding menuruni bukit.",
+          subQuestions: [
+            {
+              label: "utama",
+              prompt: "Jelaskan perbedaan jenis energi yang dimiliki kedua benda tersebut! Bagaimana perubahan energi yang terjadi ketika bola bergerak menuruni bukit?",
+              placeholder: "Jelaskan jenis energi pada batu diam di bukit, bola menggelinding, serta perubahan energinya..."
+            }
+          ],
+          rubric: [
+            {
+              label: "Panduan Jawaban",
+              guide: "1) Batu yang diam di atas bukit memiliki energi potensial gravitasi karena kedudukan/ketinggiannya (energi kinetiknya nol karena diam). 2) Bola yang menggelinding menuruni bukit memiliki energi kinetik karena gerakannya sekaligus energi potensial gravitasi selama masih memiliki ketinggian. 3) Saat bola menggelinding turun, ketinggian berkurang sehingga energi potensial gravitasi berubah menjadi energi kinetik yang semakin bertambah (laju bola meningkat)."
+            }
+          ]
+        },
+        {
+          id: 14,
+          type: "essay",
+          topic: "Perubahan Energi pada Alat Listrik",
+          context: "Sebuah keluarga menggunakan lampu LED dan kipas angin untuk memenuhi kebutuhan sehari-hari.",
+          subQuestions: [
+            {
+              label: "a",
+              prompt: "Jelaskan perubahan energi yang terjadi pada lampu LED!",
+              placeholder: "Tuliskan perubahan energi pada lampu LED..."
+            },
+            {
+              label: "b",
+              prompt: "Jelaskan perubahan energi yang terjadi pada kipas angin!",
+              placeholder: "Tuliskan perubahan energi pada kipas angin..."
+            },
+            {
+              label: "c",
+              prompt: "Menurut pendapatmu, mengapa kedua alat tersebut menghasilkan bentuk energi yang berbeda meskipun sama-sama menggunakan energi listrik? Berikan alasan ilmiah!",
+              placeholder: "Jelaskan perbedaan komponen internal dan prinsip kerja kedua alat..."
+            }
+          ],
+          rubric: [
+            {
+              label: "a",
+              guide: "Pada lampu LED terjadi perubahan energi listrik menjadi energi cahaya (dan sebagian kecil energi panas)."
+            },
+            {
+              label: "b",
+              guide: "Pada kipas angin terjadi perubahan energi listrik menjadi energi gerak / kinetik (dan sebagian kecil energi panas/bunyi)."
+            },
+            {
+              label: "c",
+              guide: "Karena kedua alat memiliki komponen pengubah energi yang berbeda. Lampu LED memiliki dioda semikonduktor yang memancarkan cahaya (foton) ketika dialiri arus listrik, sedangkan kipas angin memiliki motor listrik (kumparan dan magnet) yang menghasilkan gaya magnetik untuk memutar baling-baling."
+            }
+          ]
+        },
+        {
+          id: 15,
+          type: "essay",
+          topic: "Solusi Efisiensi Energi Listrik di Kelas",
+          context: "Di sebuah ruang kelas, lampu dan kipas angin sering dibiarkan menyala meskipun tidak sedang digunakan.",
+          subQuestions: [
+            {
+              label: "utama",
+              prompt: "Buatlah tiga usulan solusi agar penggunaan energi listrik di kelas menjadi lebih efisien. Jelaskan alasan dari setiap usulan yang kamu berikan!",
+              placeholder: "Tuliskan 3 usulan solusi konkret beserta alasan ilmiah/praktisnya..."
+            }
+          ],
+          rubric: [
+            {
+              label: "Panduan Jawaban (3 Solusi + Alasan)",
+              guide: "Contoh 3 usulan solusi dan alasannya:\n1. Mematikan sakelar lampu dan kipas angin saat jam istirahat atau pulang sekolah dengan membentuk jadwal piket hemat energi → Mencegah terbuangnya energi listrik menjadi cahaya dan gerak saat kelas kosong.\n2. Memaksimalkan pencahayaan alami dan sirkulasi udara dengan membuka jendela serta tirai kelas pada siang hari → Mengurangi ketergantungan pada lampu dan kipas listrik karena sinar matahari dan angin alami sudah mencukupi.\n3. Menggunakan lampu LED berdaya hemat dan memasang stiker pengingat di dekat sakelar → Lampu LED memiliki efisiensi tinggi dalam mengubah listrik menjadi cahaya dan stiker membangun kebiasaan sadar energi."
+            }
+          ]
+        }
+      ];
+
+      /* -----------------------------------------------------------------
+         2. STATE APLIKASI (DEFAULT KELAS VIII-A & PASSWORD GURU)
+         ----------------------------------------------------------------- */
+      var TEACHER_PASSWORD = "GURU2026";
+      var TOTAL_SECONDS = 30 * 60;
+      var appState = {
+        student: { nama: "", kelas: "", tanggal: "" },
+        isTeacherMode: false,
+        isGradingUnlocked: false,
+        revealedKeys: {},
+        allKeysRevealed: false,
+        currentIndex: 0,
+        viewMode: "single", // "single" | "all"
+        answers: {},
+        essaySelfScores: { 11: 0, 12: 0, 13: 0, 14: 0, 15: 0 },
+        lastMcScore: 0,
+        remainingSeconds: TOTAL_SECONDS,
+        timerId: null
+      };
+
+      /* -----------------------------------------------------------------
+         3. ELEMEN DOM UTAMA
+         ----------------------------------------------------------------- */
+      var viewIntro = document.getElementById("view-intro");
+      var viewQuiz = document.getElementById("view-quiz");
+      var viewResult = document.getElementById("view-result");
+
+      var identityForm = document.getElementById("identity-form");
+      var inputNama = document.getElementById("input-nama");
+      var inputKelas = document.getElementById("input-kelas");
+      var inputTanggal = document.getElementById("input-tanggal");
+
+      function setDefaultDate() {
+        var now = new Date();
+        var yyyy = now.getFullYear();
+        var mm = String(now.getMonth() + 1).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var isoDate = yyyy + "-" + mm + "-" + dd;
+        inputTanggal.value = isoDate;
+        appState.student.tanggal = isoDate;
+      }
+
+      /* -----------------------------------------------------------------
+         4. CUSTOM MODAL HELPER (PENGGANTI ALERT/CONFIRM)
+         ----------------------------------------------------------------- */
+      function openModal(opts) {
+        var modal = document.getElementById("app-modal");
+        document.getElementById("modal-emoji").textContent = opts.emoji || "⚠️";
+        document.getElementById("modal-title").textContent = opts.title || "Konfirmasi";
+        document.getElementById("modal-text").textContent = opts.text || "";
+
+        var actionsBox = document.getElementById("modal-actions");
+        actionsBox.innerHTML = "";
+
+        (opts.buttons || []).forEach(function (b) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = b.className || "btn btn-outline";
+          btn.textContent = b.label;
+          btn.addEventListener("click", function () {
+            closeModal();
+            if (typeof b.onClick === "function") {
+              b.onClick();
+            }
+          });
+          actionsBox.appendChild(btn);
+        });
+
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("app-modal").classList.add("hidden");
+      }
+
+      function verifyTeacherPassword(rawInput) {
+        return String(rawInput || "").trim().toUpperCase() === TEACHER_PASSWORD;
+      }
+
+      function promptTeacherPasswordModal(purposeTitle, purposeDesc, onVerified) {
+        var modal = document.getElementById("app-modal");
+        document.getElementById("modal-emoji").textContent = "🔐";
+        document.getElementById("modal-title").textContent = purposeTitle;
+
+        var textEl = document.getElementById("modal-text");
+        textEl.innerHTML =
+          '<span>' + escapeHTML(purposeDesc) + '</span>' +
+          '<div class="pwd-input-wrap">' +
+            '<input type="password" id="teacher-pwd-field" class="pwd-input" placeholder="Masukkan password guru..." autocomplete="off">' +
+            '<button type="button" id="toggle-pwd-eye" class="pwd-eye-btn" title="Tampilkan/Sembunyikan Password">👁️</button>' +
+          '</div>' +
+          '<div id="teacher-pwd-error" class="pwd-error-msg hidden">❌ Password salah! Silakan periksa kembali password guru Anda.</div>';
+
+        var actionsBox = document.getElementById("modal-actions");
+        actionsBox.innerHTML = "";
+
+        var btnCancel = document.createElement("button");
+        btnCancel.type = "button";
+        btnCancel.className = "btn btn-outline";
+        btnCancel.textContent = "Batal";
+        btnCancel.addEventListener("click", closeModal);
+
+        var btnConfirm = document.createElement("button");
+        btnConfirm.type = "button";
+        btnConfirm.className = "btn btn-primary";
+        btnConfirm.textContent = "🔓 Verifikasi & Masuk";
+
+        function handleVerify() {
+          var field = document.getElementById("teacher-pwd-field");
+          var errBox = document.getElementById("teacher-pwd-error");
+          if (verifyTeacherPassword(field.value)) {
+            closeModal();
+            if (typeof onVerified === "function") {
+              onVerified();
+            }
+          } else {
+            errBox.classList.remove("hidden");
+            field.focus();
+            field.select();
+          }
+        }
+
+        btnConfirm.addEventListener("click", handleVerify);
+        actionsBox.appendChild(btnCancel);
+        actionsBox.appendChild(btnConfirm);
+
+        modal.classList.remove("hidden");
+
+        var pwdField = document.getElementById("teacher-pwd-field");
+        var eyeBtn = document.getElementById("toggle-pwd-eye");
+        eyeBtn.addEventListener("click", function () {
+          if (pwdField.type === "password") {
+            pwdField.type = "text";
+            eyeBtn.textContent = "🙈";
+          } else {
+            pwdField.type = "password";
+            eyeBtn.textContent = "👁️";
+          }
+          pwdField.focus();
+        });
+
+        pwdField.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleVerify();
+          }
+        });
+
+        setTimeout(function () {
+          pwdField.focus();
+        }, 40);
+      }
+
+      /* -----------------------------------------------------------------
+         5. MEMULAI SESI TES (DARI FORM ATAU PRATINJAU GURU KELAS VIII-A)
+         ----------------------------------------------------------------- */
+      function startQuizSession(isTeacherMode) {
+        var namaVal = inputNama.value.trim();
+        var kelasVal = inputKelas.value.trim();
+        var tanggalVal = inputTanggal.value;
+
+        appState.isTeacherMode = Boolean(isTeacherMode);
+        appState.isGradingUnlocked = Boolean(isTeacherMode);
+        appState.revealedKeys = {};
+        appState.allKeysRevealed = false;
+        appState.currentSubmissionId = null;
+
+        appState.student.nama = namaVal || (isTeacherMode ? "Guru IPA" : "Peserta Didik");
+        appState.student.kelas = kelasVal || (isTeacherMode ? "Mode Guru" : "-");
+        appState.student.tanggal = tanggalVal || new Date().toISOString().slice(0, 10);
+
+        appState.currentIndex = 0;
+        appState.answers = {};
+        appState.essaySelfScores = { 11: 0, 12: 0, 13: 0, 14: 0, 15: 0 };
+        appState.lastMcScore = 0;
+        appState.remainingSeconds = TOTAL_SECONDS;
+        appState.viewMode = isTeacherMode ? "all" : "single";
+
+        document.getElementById("hud-student-meta").textContent =
+          appState.student.nama + " • Kelas " + appState.student.kelas;
+
+        var teacherBadge = document.getElementById("hud-teacher-badge");
+        var openRecapBtn = document.getElementById("btn-open-recap-hud");
+        var toggleAllKeysBtn = document.getElementById("btn-toggle-all-keys");
+        var exitTeacherBtn = document.getElementById("btn-exit-teacher");
+        var timerPill = document.getElementById("hud-timer-pill");
+
+        if (appState.isTeacherMode) {
+          teacherBadge.classList.remove("hidden");
+          openRecapBtn.classList.remove("hidden");
+          updateRecapBadgeCounter();
+          toggleAllKeysBtn.classList.remove("hidden");
+          toggleAllKeysBtn.textContent = "🔑 Buka Semua Kunci";
+          exitTeacherBtn.classList.remove("hidden");
+          timerPill.classList.add("hidden");
+          if (appState.timerId) {
+            clearInterval(appState.timerId);
+          }
+        } else {
+          teacherBadge.classList.add("hidden");
+          openRecapBtn.classList.add("hidden");
+          toggleAllKeysBtn.classList.add("hidden");
+          exitTeacherBtn.classList.add("hidden");
+          timerPill.classList.remove("hidden");
+          startCountdownTimer();
+        }
+
+        viewIntro.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewRecap.classList.add("hidden");
+        viewQuiz.classList.remove("hidden");
+
+        buildNavigationPills();
+        renderQuizWorkspace();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      identityForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        startQuizSession(false);
+      });
+
+      document.getElementById("btn-teacher-preview").addEventListener("click", function () {
+        promptTeacherPasswordModal(
+          "Akses Mode Guru (Kelas VIII)",
+          "Masukkan password khusus guru untuk membuka pratinjau seluruh soal, kunci jawaban, dan rubrik penilaian.",
+          function () {
+            startQuizSession(true);
+          }
+        );
+      });
+
+      document.getElementById("btn-exit-teacher").addEventListener("click", function () {
+        openModal({
+          emoji: "🚪",
+          title: "Keluar dari Mode Guru?",
+          text: "Anda akan kembali ke halaman awal identitas peserta didik Kelas VIII.",
+          buttons: [
+            { label: "Batal", className: "btn btn-outline" },
+            {
+              label: "Ya, Keluar",
+              className: "btn btn-primary",
+              onClick: function () {
+                appState.isTeacherMode = false;
+                appState.isGradingUnlocked = false;
+                viewQuiz.classList.add("hidden");
+                viewResult.classList.add("hidden");
+                viewRecap.classList.add("hidden");
+                viewIntro.classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }
+          ]
+        });
+      });
+
+      document.getElementById("btn-open-recap-hud").addEventListener("click", function () {
+        if (!appState.isTeacherMode) return;
+        openTeacherRecapDashboard();
+      });
+
+      document.getElementById("btn-back-to-teacher-quiz").addEventListener("click", function () {
+        viewRecap.classList.add("hidden");
+        viewQuiz.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("btn-prev-q").addEventListener("click", function () {
+        if (appState.currentIndex > 0) {
+          appState.currentIndex--;
+          renderQuizWorkspace();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", function () {
+        if (appState.currentIndex < QUIZ_DATA.length - 1) {
+          appState.currentIndex++;
+          renderQuizWorkspace();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          promptFinishQuiz();
+        }
+      });
+
+      document.getElementById("btn-submit-quiz").addEventListener("click", function () {
+        promptFinishQuiz();
+      });
+
+      function promptFinishQuiz() {
+        var answered = countAnsweredQuestions();
+        var remaining = QUIZ_DATA.length - answered;
+        var msg = remaining > 0
+          ? "Kamu telah menjawab " + answered + " dari 15 soal (masih ada " + remaining + " soal kosong). Yakin ingin mengumpulkan sekarang?"
+          : "Luar biasa! Seluruh 15 soal sudah terisi. Kumpulkan jawaban sekarang untuk melihat skor dan pembahasan lengkap?";
+
+        openModal({
+          emoji: remaining > 0 ? "📝" : "🎉",
+          title: "Kumpulkan Tes Formatif?",
+          text: msg,
+          buttons: [
+            {
+              label: "Periksa Kembali",
+              className: "btn btn-outline"
+            },
+            {
+              label: "Ya, Kumpulkan & Nilai",
+              className: "btn btn-emerald",
+              onClick: function () {
+                submitAndShowResults();
+              }
+            }
+          ]
+        });
+      }
+
+      /* -----------------------------------------------------------------
+         10. PENILAIAN OTOMATIS & RENDER HALAMAN HASIL
+         ----------------------------------------------------------------- */
+      function submitAndShowResults() {
+        if (appState.timerId) {
+          clearInterval(appState.timerId);
+        }
+
+        var usedSeconds = Math.max(1, TOTAL_SECONDS - appState.remainingSeconds);
+        var uMins = Math.floor(usedSeconds / 60);
+        var uSecs = usedSeconds % 60;
+        var durationStr = String(uMins).padStart(2, "0") + ":" + String(uSecs).padStart(2, "0");
+
+        var mcList = QUIZ_DATA.filter(function (q) { return q.type === "mc"; });
+        var essayList = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+
+        var correctCount = 0;
+        mcList.forEach(function (q) {
+          if (appState.answers[q.id] === q.correct) {
+            correctCount++;
+          }
+        });
+
+        var wrongCount = mcList.length - correctCount;
+        var score = correctCount * 10;
+        appState.lastMcScore = score;
+        var essayFilled = essayList.filter(function (q) { return isQuestionAnswered(q); }).length;
+
+        // Simpan seluruh jawaban PG & Uraian (No. 11–15 sub a, b, c) ke rekapan
+        var submissionId = appState.currentSubmissionId || ("SUB-" + Date.now() + "-" + Math.floor(Math.random() * 1000));
+        appState.currentSubmissionId = submissionId;
+        var essayPoints = computeEssayTotalPoints(appState.essaySelfScores);
+        var recordObj = {
+          id: submissionId,
+          nama: appState.student.nama,
+          kelas: appState.student.kelas,
+          tanggal: appState.student.tanggal,
+          submittedAt: new Date().toLocaleString("id-ID", {
+            day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+          }),
+          duration: durationStr,
+          mcCorrect: correctCount,
+          mcScore: score,
+          mcAnswers: buildNormalizedMcAnswers(appState.answers),
+          essayAnswers: buildNormalizedEssayAnswers(appState.answers),
+          essayScores: {
+            11: Number(appState.essaySelfScores[11] || 0),
+            12: Number(appState.essaySelfScores[12] || 0),
+            13: Number(appState.essaySelfScores[13] || 0),
+            14: Number(appState.essaySelfScores[14] || 0),
+            15: Number(appState.essaySelfScores[15] || 0)
+          },
+          essayPoints: essayPoints,
+          finalScore: computeFinalGrade(score, essayPoints),
+          essayGraded: Boolean(appState.isGradingUnlocked)
+        };
+        upsertRecapRecord(recordObj);
+
+        var codeBox = document.getElementById("res-student-code-text");
+        if (codeBox) {
+          codeBox.value = encodeSubmissionCode(recordObj);
+        }
+        var copyFb = document.getElementById("copy-code-feedback");
+        if (copyFb) copyFb.classList.add("hidden");
+
+        document.getElementById("res-student-name").textContent = appState.student.nama;
+        document.getElementById("res-student-class").textContent = appState.student.kelas;
+        document.getElementById("res-student-date").textContent = formatDateIndo(appState.student.tanggal);
+        document.getElementById("res-total-score").textContent = String(score);
+        document.getElementById("res-mc-correct").textContent = correctCount + " / 10";
+        document.getElementById("res-mc-wrong").textContent = wrongCount + " / 10";
+        document.getElementById("res-essay-done").textContent = essayFilled + " / 5";
+        document.getElementById("res-duration").textContent = durationStr;
+
+        var predBadge = document.getElementById("res-predicate-badge");
+        if (score >= 85) {
+          predBadge.textContent = "🏆 Sangat Baik (Tuntas)";
+          predBadge.style.background = "#ecfdf5";
+          predBadge.style.color = "#059669";
+        } else if (score >= 70) {
+          predBadge.textContent = "👍 Baik (Tuntas)";
+          predBadge.style.background = "#eef2ff";
+          predBadge.style.color = "#4f46e5";
+        } else {
+          predBadge.textContent = "📚 Perlu Penguatan Konsep";
+          predBadge.style.background = "#fffbeb";
+          predBadge.style.color = "#d97706";
+        }
+
+        renderResultMcList(mcList);
+        renderResultEssayList(essayList);
+        updateGradingLockUI();
+        recalculateCombinedScore();
+
+        viewQuiz.classList.add("hidden");
+        viewResult.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateGradingLockUI() {
+        var hintEl = document.getElementById("grading-lock-hint");
+        var unlockBtn = document.getElementById("btn-unlock-grading");
+        if (appState.isGradingUnlocked) {
+          hintEl.innerHTML = "✅ <strong>Penilaian Guru Terverifikasi:</strong> Silakan pilih skor rubrik uraian (0–20 poin per soal) di bawah ini.";
+          hintEl.style.color = "#059669";
+          if (unlockBtn) unlockBtn.classList.add("hidden");
+        } else {
+          hintEl.innerHTML = "🔒 Input skor rubrik uraian (No. 11–15) terkunci untuk menjaga validitas nilai. Guru dapat membuka kunci penilaian dengan password guru.";
+          hintEl.style.color = "#64748b";
+          if (unlockBtn) unlockBtn.classList.remove("hidden");
+        }
+      }
+
+      document.getElementById("btn-unlock-grading").addEventListener("click", function () {
+        promptTeacherPasswordModal(
+          "Buka Kunci Penilaian Uraian",
+          "Masukkan password guru untuk mengaktifkan pengisian skor rubrik uraian (No. 11–15).",
+          function () {
+            appState.isGradingUnlocked = true;
+            var essayList = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+            renderResultEssayList(essayList);
+            updateGradingLockUI();
+          }
+        );
+      });
+
+      function recalculateCombinedScore() {
+        var totalEssayPts = computeEssayTotalPoints(appState.essaySelfScores);
+        var combined = computeFinalGrade(appState.lastMcScore, totalEssayPts);
+        var ptsEl = document.getElementById("res-essay-pts");
+        var combEl = document.getElementById("res-combined-score");
+        if (ptsEl) ptsEl.textContent = String(totalEssayPts);
+        if (combEl) combEl.textContent = String(combined);
+
+        if (appState.currentSubmissionId) {
+          var records = loadRecapRecords();
+          var idx = records.findIndex(function (r) { return r.id === appState.currentSubmissionId; });
+          if (idx >= 0) {
+            records[idx].essayScores = {
+              11: Number(appState.essaySelfScores[11] || 0),
+              12: Number(appState.essaySelfScores[12] || 0),
+              13: Number(appState.essaySelfScores[13] || 0),
+              14: Number(appState.essaySelfScores[14] || 0),
+              15: Number(appState.essaySelfScores[15] || 0)
+            };
+            records[idx].essayPoints = totalEssayPts;
+            records[idx].finalScore = combined;
+            records[idx].essayGraded = Boolean(appState.isGradingUnlocked);
+            saveRecapRecords(records);
+            var codeBox = document.getElementById("res-student-code-text");
+            if (codeBox) codeBox.value = encodeSubmissionCode(records[idx]);
+          }
+        }
+      }
+
+      function renderResultMcList(mcList) {
+        var container = document.getElementById("result-mc-list");
+        container.innerHTML = mcList.map(function (q) {
+          var userKey = appState.answers[q.id];
+          var isOk = userKey === q.correct;
+          var userOpt = q.options.find(function (o) { return o.key === userKey; });
+          var rightOpt = q.options.find(function (o) { return o.key === q.correct; });
+
+          var statusPill = isOk
+            ? '<span style="background:#ecfdf5; color:#059669; padding:0.25rem 0.7rem; border-radius:999px; font-size:0.76rem; font-weight:800;">✅ Benar (+10 Poin)</span>'
+            : '<span style="background:#fff1f2; color:#e11d48; padding:0.25rem 0.7rem; border-radius:999px; font-size:0.76rem; font-weight:800;">❌ ' + (userKey ? "Kurang Tepat (0)" : "Kosong (0)") + '</span>';
+
+          return (
+            '<div class="review-card ' + (isOk ? "correct" : "wrong") + '">' +
+              '<div class="q-meta-bar">' +
+                '<span style="font-weight:800; font-size:0.92rem; color:var(--text-main);">Soal No. ' + q.id + ' • ' + escapeHTML(q.topic) + '</span>' +
+                statusPill +
+              '</div>' +
+              '<p style="font-weight:600; color:var(--text-main); font-size:0.96rem;">' + escapeHTML(q.question).replace(/\n/g, "<br>") + '</p>' +
+              '<div class="review-compare-grid">' +
+                '<div class="compare-box ' + (isOk ? "user-ok" : "user-bad") + '">' +
+                  '<div style="font-size:0.75rem; font-weight:700; margin-bottom:0.2rem; color:' + (isOk ? "#059669" : "#e11d48") + ';">Jawaban Kamu:</div>' +
+                  '<div style="font-weight:700;">' + (userOpt ? userOpt.key + ". " + escapeHTML(userOpt.text) : "<em>Tidak dijawab</em>") + '</div>' +
+                '</div>' +
+                '<div class="compare-box key-box">' +
+                  '<div style="font-size:0.75rem; font-weight:700; margin-bottom:0.2rem; color:#4f46e5;">Kunci Jawaban Benar:</div>' +
+                  '<div style="font-weight:700;">' + rightOpt.key + ". " + escapeHTML(rightOpt.text) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="explanation-box">' +
+                '<strong>💡 Pembahasan:</strong> ' + escapeHTML(q.explanation) +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderResultEssayList(essayList) {
+        var container = document.getElementById("result-essay-list");
+        container.innerHTML = essayList.map(function (q) {
+          var userObj = appState.answers[q.id] || {};
+          var currentSelfScore = appState.essaySelfScores[q.id] || 0;
+
+          var studentItemsHtml = q.subQuestions.map(function (sq) {
+            var val = (userObj[sq.label] || "").trim();
+            var prefix = sq.label === "utama" ? "" : "<strong>(" + sq.label + ")</strong> ";
+            return (
+              '<div style="margin-bottom:0.75rem;">' +
+                '<div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:0.25rem;">' + prefix + escapeHTML(sq.prompt) + '</div>' +
+                '<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:0.6rem 0.75rem; font-size:0.88rem; white-space:pre-line;">' +
+                  (val ? escapeHTML(val) : '<span style="color:#94a3b8; font-style:italic;">Belum diisi oleh peserta didik.</span>') +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          var rubricItemsHtml = q.rubric.map(function (rb) {
+            var prefix = rb.label.length === 1 ? "<strong>(" + rb.label + ")</strong> " : "<strong>" + escapeHTML(rb.label) + ":</strong> ";
+            return (
+              '<div style="margin-bottom:0.65rem; font-size:0.86rem; color:#14532d; white-space:pre-line;">' +
+                prefix + escapeHTML(rb.guide) +
+              '</div>'
+            );
+          }).join("");
+
+          var scoreOptions = [0, 5, 10, 15, 20].map(function (pts) {
+            return '<option value="' + pts + '"' + (currentSelfScore === pts ? ' selected' : '') + '>' + pts + ' / 20 Poin</option>';
+          }).join("");
+
+          var gradingControlHtml = appState.isGradingUnlocked
+            ? '<label class="no-print" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; font-weight:700; color:var(--primary-dark); background:var(--primary-light); padding:0.25rem 0.65rem; border-radius:8px; border:1px solid #c7d2fe;">' +
+                '<span>Skor Guru:</span>' +
+                '<select class="essay-self-score-select" data-qid="' + q.id + '" style="border:none; background:transparent; font-weight:800; color:var(--primary); cursor:pointer; outline:none;">' +
+                  scoreOptions +
+                '</select>' +
+              '</label>'
+            : '<span class="no-print" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:700; color:#64748b; background:#f1f5f9; padding:0.25rem 0.65rem; border-radius:8px; border:1px solid #cbd5e1;">' +
+                '🔒 Skor Terkunci (' + currentSelfScore + '/20)' +
+              '</span>';
+
+          return (
+            '<div class="review-card">' +
+              '<div class="q-meta-bar">' +
+                '<span style="font-weight:800; font-size:0.95rem; color:var(--emerald);">Soal Uraian No. ' + q.id + ' • ' + escapeHTML(q.topic) + '</span>' +
+                gradingControlHtml +
+              '</div>' +
+              '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:0.8rem 1rem; font-size:0.9rem; font-weight:600; margin-bottom:0.9rem;">' +
+                escapeHTML(q.context).replace(/\n/g, "<br>") +
+              '</div>' +
+              '<div class="review-compare-grid">' +
+                '<div class="compare-box" style="background:#f8fafc;">' +
+                  '<div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--primary); margin-bottom:0.6rem;">✍️ Jawaban Tertulis Siswa</div>' +
+                  studentItemsHtml +
+                '</div>' +
+                '<div class="compare-box" style="background:#ecfdf5; border-color:#a7f3d0;">' +
+                  '<div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:#047857; margin-bottom:0.6rem;">📋 Kunci &amp; Rubrik Jawaban Guru</div>' +
+                  rubricItemsHtml +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var selects = container.querySelectorAll(".essay-self-score-select");
+        selects.forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var qid = Number(sel.getAttribute("data-qid"));
+            appState.essaySelfScores[qid] = Number(sel.value);
+            recalculateCombinedScore();
+          });
+        });
+      }
+
+      document.getElementById("btn-print-pdf").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("btn-restart-quiz").addEventListener("click", function () {
+        openModal({
+          emoji: "🔄",
+          title: "Ulangi Tes Formatif?",
+          text: "Semua jawaban saat ini akan direset dan timer diatur ulang ke 30:00 menit.",
+          buttons: [
+            { label: "Batal", className: "btn btn-outline" },
+            {
+              label: "Ya, Ulangi Sekarang",
+              className: "btn btn-primary",
+              onClick: function () {
+                viewResult.classList.add("hidden");
+                viewRecap.classList.add("hidden");
+                viewIntro.classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }
+          ]
+        });
+      });
+
+      document.getElementById("btn-copy-student-code").addEventListener("click", function () {
+        var ta = document.getElementById("res-student-code-text");
+        if (!ta) return;
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          // Fallback selection remains active
+        }
+        var fb = document.getElementById("copy-code-feedback");
+        if (fb) fb.classList.remove("hidden");
+      });
+
+      /* -----------------------------------------------------------------
+         10B. DASHBOARD REKAPAN JAWABAN SISWA (MODE GURU)
+         ----------------------------------------------------------------- */
+      function openTeacherRecapDashboard() {
+        viewIntro.classList.add("hidden");
+        viewQuiz.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewRecap.classList.remove("hidden");
+        renderRecapDashboard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function getFilteredRecapRecords() {
+        var records = loadRecapRecords();
+        var searchVal = (document.getElementById("recap-search-input").value || "").trim().toLowerCase();
+        var classFilter = document.getElementById("recap-class-filter").value || "ALL";
+
+        return records.filter(function (r) {
+          var matchClass = classFilter === "ALL" || String(r.kelas || "").toLowerCase() === classFilter.toLowerCase();
+          var matchName = !searchVal ||
+            String(r.nama || "").toLowerCase().indexOf(searchVal) !== -1 ||
+            String(r.kelas || "").toLowerCase().indexOf(searchVal) !== -1;
+          return matchClass && matchName;
+        });
+      }
+
+      function refreshRecapClassFilterOptions(allRecords) {
+        var sel = document.getElementById("recap-class-filter");
+        var currentVal = sel.value || "ALL";
+        var seen = {};
+        var classes = [];
+        allRecords.forEach(function (r) {
+          var k = String(r.kelas || "").trim();
+          if (k && !seen[k.toLowerCase()]) {
+            seen[k.toLowerCase()] = true;
+            classes.push(k);
+          }
+        });
+        classes.sort();
+
+        var html = '<option value="ALL">Semua Kelas (' + allRecords.length + ')</option>';
+        classes.forEach(function (k) {
+          html += '<option value="' + escapeHTML(k) + '">Kelas ' + escapeHTML(k) + '</option>';
+        });
+        sel.innerHTML = html;
+        if (currentVal === "ALL" || classes.indexOf(currentVal) !== -1) {
+          sel.value = currentVal;
+        } else {
+          sel.value = "ALL";
+        }
+      }
+
+      function renderRecapDashboard() {
+        var allRecords = loadRecapRecords();
+        refreshRecapClassFilterOptions(allRecords);
+        var filtered = getFilteredRecapRecords();
+
+        var totalStudents = filtered.length;
+        var sumMc = 0;
+        var sumFinal = 0;
+        var maxFinal = 0;
+        filtered.forEach(function (r) {
+          var mc = Number(r.mcScore || 0);
+          var fin = Number(r.finalScore || 0);
+          sumMc += mc;
+          sumFinal += fin;
+          if (fin > maxFinal) maxFinal = fin;
+        });
+
+        document.getElementById("recap-stat-total").textContent = totalStudents + " Siswa";
+        document.getElementById("recap-stat-avg-mc").textContent = totalStudents ? (sumMc / totalStudents).toFixed(1) : "0";
+        document.getElementById("recap-stat-avg-final").textContent = totalStudents ? (sumFinal / totalStudents).toFixed(1) : "0";
+        document.getElementById("recap-stat-max").textContent = String(maxFinal);
+
+        var tabTableBtn = document.getElementById("tab-recap-table");
+        var tabEssaysBtn = document.getElementById("tab-recap-essays");
+        var tableWrap = document.getElementById("recap-table-container");
+        var essaysWrap = document.getElementById("recap-essays-container");
+
+        if (appState.recapTab === "essays") {
+          tabTableBtn.classList.remove("active");
+          tabEssaysBtn.classList.add("active");
+          tableWrap.classList.add("hidden");
+          essaysWrap.classList.remove("hidden");
+          renderRecapAllEssaysView(filtered);
+        } else {
+          tabEssaysBtn.classList.remove("active");
+          tabTableBtn.classList.add("active");
+          essaysWrap.classList.add("hidden");
+          tableWrap.classList.remove("hidden");
+          renderRecapTableView(filtered);
+        }
+      }
+
+      function renderRecapTableView(records) {
+        var container = document.getElementById("recap-table-container");
+        if (!records.length) {
+          container.innerHTML =
+            '<div style="background:#ffffff; border:1.5px dashed #cbd5e1; border-radius:18px; padding:2.5rem 1.5rem; text-align:center;">' +
+              '<div style="font-size:2.4rem; margin-bottom:0.5rem;">📭</div>' +
+              '<h3 style="font-size:1.1rem; font-weight:800; color:var(--text-main);">Belum Ada Data Rekapan Siswa</h3>' +
+              '<p style="font-size:0.88rem; color:var(--text-muted); max-width:520px; margin:0.35rem auto 1.1rem;">' +
+                'Data siswa otomatis muncul setelah siswa menyelesaikan tes di perangkat ini, atau klik tombol <strong>Impor Kode Siswa</strong> untuk memasukkan hasil dari HP/laptop siswa.' +
+              '</p>' +
+              '<button type="button" id="btn-empty-import" class="btn btn-primary">📥 Impor Kode Jawaban Siswa</button>' +
+            '</div>';
+          var emptyImpBtn = document.getElementById("btn-empty-import");
+          if (emptyImpBtn) {
+            emptyImpBtn.addEventListener("click", openImportStudentCodeModal);
+          }
+          return;
+        }
+
+        var rowsHtml = records.map(function (r, idx) {
+          var filledEssays = countFilledEssayQuestionsFromObj(r.essayAnswers);
+          var essayPts = computeEssayTotalPoints(r.essayScores);
+          var finalScore = computeFinalGrade(r.mcScore, essayPts);
+          var statusHtml = r.essayGraded
+            ? '<span style="background:#ecfdf5; color:#059669; padding:0.22rem 0.65rem; border-radius:999px; font-size:0.75rem; font-weight:800;">✅ Uraian Dinilai</span>'
+            : '<span style="background:#fffbeb; color:#d97706; padding:0.22rem 0.65rem; border-radius:999px; font-size:0.75rem; font-weight:800;">⏳ Belum Dinilai</span>';
+
+          return (
+            '<tr>' +
+              '<td style="font-weight:700; color:var(--text-muted);">' + (idx + 1) + '</td>' +
+              '<td>' +
+                '<div style="font-weight:800; color:var(--text-main);">' + escapeHTML(r.nama) + '</div>' +
+                '<div style="font-size:0.75rem; color:var(--text-muted);">' + escapeHTML(r.submittedAt || formatDateIndo(r.tanggal)) + ' • Durasi ' + escapeHTML(r.duration || "-") + '</div>' +
+              '</td>' +
+              '<td><span style="background:var(--primary-light); color:var(--primary); font-weight:800; padding:0.2rem 0.6rem; border-radius:8px; font-size:0.8rem;">' + escapeHTML(r.kelas) + '</span></td>' +
+              '<td><strong>' + r.mcScore + '</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(' + r.mcCorrect + '/10)</span></td>' +
+              '<td>' +
+                '<div style="font-weight:700; color:var(--emerald);">' + filledEssays + '/5 Uraian Terisi</div>' +
+                '<div style="font-size:0.75rem; color:var(--text-muted);">Skor Uraian: <strong>' + essayPts + '</strong>/100</div>' +
+              '</td>' +
+              '<td><span style="font-size:1.05rem; font-weight:900; color:var(--primary-dark);">' + finalScore + '</span></td>' +
+              '<td>' + statusHtml + '</td>' +
+              '<td class="no-print">' +
+                '<div style="display:flex; gap:0.4rem; flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-soft-indigo btn-detail-student" data-id="' + escapeHTML(r.id) + '" style="padding:0.4rem 0.72rem; font-size:0.78rem;">✍️ Baca &amp; Nilai Uraian</button>' +
+                  '<button type="button" class="btn btn-outline btn-delete-student" data-id="' + escapeHTML(r.id) + '" style="padding:0.4rem 0.6rem; font-size:0.78rem; color:var(--rose); border-color:var(--rose-border);" title="Hapus Data Siswa">🗑️</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        container.innerHTML =
+          '<div class="recap-table-wrap">' +
+            '<table class="recap-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>No</th>' +
+                  '<th>Nama Peserta Didik</th>' +
+                  '<th>Kelas</th>' +
+                  '<th>Skor PG</th>' +
+                  '<th>Jawaban Uraian (No. 11–15)</th>' +
+                  '<th>Nilai Akhir</th>' +
+                  '<th>Status</th>' +
+                  '<th class="no-print">Aksi Guru</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+
+        container.querySelectorAll(".btn-detail-student").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openStudentDetailGradingModal(btn.getAttribute("data-id"));
+          });
+        });
+
+        container.querySelectorAll(".btn-delete-student").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var sid = btn.getAttribute("data-id");
+            openModal({
+              emoji: "🗑️",
+              title: "Hapus Data Rekapan Siswa?",
+              text: "Data nilai dan jawaban uraian siswa ini akan dihapus dari rekapan.",
+              buttons: [
+                { label: "Batal", className: "btn btn-outline" },
+                {
+                  label: "Ya, Hapus",
+                  className: "btn btn-primary",
+                  onClick: function () {
+                    var updated = loadRecapRecords().filter(function (item) { return item.id !== sid; });
+                    saveRecapRecords(updated);
+                    renderRecapDashboard();
+                  }
+                }
+              ]
+            });
+          });
+        });
+      }
+
+      function renderRecapAllEssaysView(records) {
+        var container = document.getElementById("recap-essays-container");
+        if (!records.length) {
+          container.innerHTML =
+            '<div style="background:#ffffff; border:1.5px dashed #cbd5e1; border-radius:18px; padding:2.2rem; text-align:center; color:var(--text-muted);">' +
+              'Belum ada data jawaban uraian siswa untuk ditampilkan.' +
+            '</div>';
+          return;
+        }
+
+        var essayQuestions = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+
+        container.innerHTML = records.map(function (r, idx) {
+          var essayPts = computeEssayTotalPoints(r.essayScores);
+          var finalScore = computeFinalGrade(r.mcScore, essayPts);
+
+          var qBlocksHtml = essayQuestions.map(function (q) {
+            var ansObj = (r.essayAnswers && r.essayAnswers[q.id]) || {};
+            var curScore = Number((r.essayScores && r.essayScores[q.id]) || 0);
+
+            var subAnswersHtml = q.subQuestions.map(function (sq) {
+              var txt = String(ansObj[sq.label] || "").trim();
+              var lbl = sq.label === "utama" ? "Jawaban:" : "Poin (" + sq.label + "):";
+              return (
+                '<div style="margin-bottom:0.55rem;">' +
+                  '<div style="font-size:0.76rem; font-weight:800; color:var(--primary-dark);">' + lbl + ' <span style="font-weight:600; color:var(--text-muted);">' + escapeHTML(sq.prompt) + '</span></div>' +
+                  '<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:0.55rem 0.7rem; font-size:0.86rem; margin-top:0.2rem; white-space:pre-line;">' +
+                    (txt ? escapeHTML(txt) : '<span style="color:#e11d48; font-style:italic; font-weight:600;">[Tidak dijawab]</span>') +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("");
+
+            var rubricHtml = q.rubric.map(function (rb) {
+              var pfx = rb.label.length === 1 ? "<strong>(" + rb.label + ")</strong> " : "<strong>" + escapeHTML(rb.label) + ":</strong> ";
+              return '<div style="margin-bottom:0.45rem; font-size:0.82rem; color:#14532d; white-space:pre-line;">' + pfx + escapeHTML(rb.guide) + '</div>';
+            }).join("");
+
+            var optsHtml = [0, 5, 10, 15, 20].map(function (pts) {
+              return '<option value="' + pts + '"' + (curScore === pts ? ' selected' : '') + '>' + pts + ' / 20 Poin</option>';
+            }).join("");
+
+            return (
+              '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1rem; margin-top:0.85rem;">' +
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">' +
+                  '<span style="font-weight:800; font-size:0.9rem; color:var(--emerald);">No. ' + q.id + ' • ' + escapeHTML(q.topic) + '</span>' +
+                  '<label class="no-print" style="display:inline-flex; align-items:center; gap:0.4rem; background:#eef2ff; border:1px solid #c7d2fe; padding:0.25rem 0.65rem; border-radius:8px; font-size:0.8rem; font-weight:800; color:var(--primary-dark);">' +
+                    '<span>Skor No. ' + q.id + ':</span>' +
+                    '<select class="inline-recap-score-select" data-rid="' + escapeHTML(r.id) + '" data-qid="' + q.id + '" style="border:none; background:transparent; font-weight:900; color:var(--primary); cursor:pointer; outline:none;">' +
+                      optsHtml +
+                    '</select>' +
+                  '</label>' +
+                '</div>' +
+                '<div class="essay-sub-grid">' +
+                  '<div>' + subAnswersHtml + '</div>' +
+                  '<div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:0.75rem;">' +
+                    '<div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:#047857; margin-bottom:0.4rem;">📋 Kunci &amp; Rubrik Guru</div>' +
+                    rubricHtml +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          return (
+            '<div class="essay-class-card">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-bottom:0.85rem; border-bottom:1.5px solid var(--border-color);">' +
+                '<div>' +
+                  '<div style="font-size:1.05rem; font-weight:800; color:var(--text-main);">' + (idx + 1) + '. ' + escapeHTML(r.nama) + ' <span style="background:var(--primary-light); color:var(--primary); padding:0.15rem 0.55rem; border-radius:7px; font-size:0.8rem; margin-left:0.35rem;">Kelas ' + escapeHTML(r.kelas) + '</span></div>' +
+                  '<div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">Dikumpulkan: ' + escapeHTML(r.submittedAt || formatDateIndo(r.tanggal)) + ' • Skor PG: <strong>' + r.mcScore + '</strong></div>' +
+                '</div>' +
+                '<div style="display:flex; align-items:center; gap:0.75rem; background:var(--primary-light); border:1px solid #c7d2fe; padding:0.45rem 0.9rem; border-radius:12px;">' +
+                  '<div style="font-size:0.8rem; color:var(--text-body);">Uraian: <strong id="card-essay-pts-' + escapeHTML(r.id) + '">' + essayPts + '</strong>/100</div>' +
+                  '<div style="font-size:0.9rem; font-weight:800; color:var(--primary-dark);">Nilai Akhir: <strong id="card-final-' + escapeHTML(r.id) + '" style="font-size:1.15rem;">' + finalScore + '</strong></div>' +
+                '</div>' +
+              '</div>' +
+              qBlocksHtml +
+            '</div>'
+          );
+        }).join("");
+
+        container.querySelectorAll(".inline-recap-score-select").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var rid = sel.getAttribute("data-rid");
+            var qid = Number(sel.getAttribute("data-qid"));
+            var val = Number(sel.value);
+            var all = loadRecapRecords();
+            var idx = all.findIndex(function (item) { return item.id === rid; });
+            if (idx >= 0) {
+              all[idx].essayScores[qid] = val;
+              all[idx].essayPoints = computeEssayTotalPoints(all[idx].essayScores);
+              all[idx].finalScore = computeFinalGrade(all[idx].mcScore, all[idx].essayPoints);
+              all[idx].essayGraded = true;
+              saveRecapRecords(all);
+
+              var ptsEl = document.getElementById("card-essay-pts-" + rid);
+              var finEl = document.getElementById("card-final-" + rid);
+              if (ptsEl) ptsEl.textContent = String(all[idx].essayPoints);
+              if (finEl) finEl.textContent = String(all[idx].finalScore);
+            }
+          });
+        });
+      }
+
+      function openStudentDetailGradingModal(studentId) {
+        var all = loadRecapRecords();
+        var record = all.find(function (r) { return r.id === studentId; });
+        if (!record) return;
+
+        var essayQuestions = QUIZ_DATA.filter(function (q) { return q.type === "essay"; });
+        var mcQuestions = QUIZ_DATA.filter(function (q) { return q.type === "mc"; });
+
+        var essayHtml = essayQuestions.map(function (q) {
+          var ansObj = (record.essayAnswers && record.essayAnswers[q.id]) || {};
+          var curScore = Number((record.essayScores && record.essayScores[q.id]) || 0);
+
+          var subHtml = q.subQuestions.map(function (sq) {
+            var txt = String(ansObj[sq.label] || "").trim();
+            var lbl = sq.label === "utama" ? "Jawaban:" : "Poin (" + sq.label + "):";
+            return (
+              '<div style="margin-bottom:0.55rem;">' +
+                '<div style="font-size:0.76rem; font-weight:800; color:var(--primary-dark);">' + lbl + ' ' + escapeHTML(sq.prompt) + '</div>' +
+                '<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:0.5rem 0.7rem; font-size:0.85rem; margin-top:0.2rem; white-space:pre-line;">' +
+                  (txt ? escapeHTML(txt) : '<span style="color:#e11d48; font-style:italic; font-weight:600;">[Tidak dijawab]</span>') +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          var rubHtml = q.rubric.map(function (rb) {
+            var pfx = rb.label.length === 1 ? "<strong>(" + rb.label + ")</strong> " : "<strong>" + escapeHTML(rb.label) + ":</strong> ";
+            return '<div style="margin-bottom:0.4rem; font-size:0.81rem; color:#14532d; white-space:pre-line;">' + pfx + escapeHTML(rb.guide) + '</div>';
+          }).join("");
+
+          var optsHtml = [0, 5, 10, 15, 20].map(function (pts) {
+            return '<option value="' + pts + '"' + (curScore === pts ? ' selected' : '') + '>' + pts + ' / 20 Poin</option>';
+          }).join("");
+
+          return (
+            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:0.9rem; margin-bottom:0.85rem;">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">' +
+                '<strong style="color:var(--emerald); font-size:0.9rem;">Uraian No. ' + q.id + ' • ' + escapeHTML(q.topic) + '</strong>' +
+                '<label style="background:#eef2ff; border:1px solid #c7d2fe; padding:0.25rem 0.6rem; border-radius:8px; font-size:0.8rem; font-weight:800; color:var(--primary-dark);">' +
+                  'Skor: <select class="modal-essay-score-select" data-qid="' + q.id + '" style="border:none; background:transparent; font-weight:900; color:var(--primary); cursor:pointer;">' + optsHtml + '</select>' +
+                '</label>' +
+              '</div>' +
+              '<div class="essay-sub-grid">' +
+                '<div>' + subHtml + '</div>' +
+                '<div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:9px; padding:0.65rem;">' +
+                  '<div style="font-size:0.72rem; font-weight:800; color:#047857; margin-bottom:0.3rem;">📋 Rubrik Kunci Jawaban</div>' +
+                  rubHtml +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var mcSummaryChips = mcQuestions.map(function (q) {
+          var ans = (record.mcAnswers && record.mcAnswers[q.id]) || "-";
+          var ok = ans === q.correct;
+          return '<span style="display:inline-flex; align-items:center; gap:0.25rem; padding:0.22rem 0.55rem; border-radius:7px; font-size:0.76rem; font-weight:800; background:' + (ok ? '#ecfdf5' : '#fff1f2') + '; color:' + (ok ? '#059669' : '#e11d48') + '; border:1px solid ' + (ok ? '#a7f3d0' : '#fecdd3') + ';">' +
+            'No.' + q.id + ': ' + escapeHTML(ans) + (ok ? ' ✓' : ' ✗(' + q.correct + ')') +
+          '</span>';
+        }).join(" ");
+
+        openModal({
+          wide: true,
+          emoji: "✍️",
+          title: "Detail Jawaban & Penilaian: " + record.nama + " (" + record.kelas + ")",
+          html:
+            '<div style="margin-top:0.5rem;">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; background:var(--primary-light); border:1px solid #c7d2fe; border-radius:12px; padding:0.75rem 1rem; margin-bottom:0.9rem;">' +
+                '<div style="font-size:0.84rem;">Skor PG: <strong>' + record.mcScore + '</strong> (' + record.mcCorrect + '/10 benar)</div>' +
+                '<div style="font-size:0.84rem;">Skor Uraian: <strong id="modal-live-essay-pts">' + computeEssayTotalPoints(record.essayScores) + '</strong>/100</div>' +
+                '<div style="font-size:0.95rem; font-weight:900; color:var(--primary-dark);">Nilai Akhir: <span id="modal-live-final">' + computeFinalGrade(record.mcScore, computeEssayTotalPoints(record.essayScores)) + '</span></div>' +
+              '</div>' +
+              '<div style="margin-bottom:0.9rem;">' +
+                '<div style="font-size:0.78rem; font-weight:800; color:var(--text-muted); margin-bottom:0.35rem;">Ringkasan Jawaban Pilihan Ganda (No. 1–10):</div>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:0.35rem;">' + mcSummaryChips + '</div>' +
+              '</div>' +
+              '<div style="font-size:0.84rem; font-weight:800; color:var(--text-main); margin-bottom:0.45rem;">Jawaban Tertulis Uraian Siswa (No. 11–15):</div>' +
+              essayHtml +
+            '</div>',
+          buttons: [
+            { label: "Tutup", className: "btn btn-outline" },
+            {
+              label: "💾 Simpan Skor Uraian",
+              className: "btn btn-emerald",
+              onClick: function () {
+                var freshAll = loadRecapRecords();
+                var idx = freshAll.findIndex(function (item) { return item.id === studentId; });
+                if (idx >= 0) {
+                  document.querySelectorAll(".modal-essay-score-select").forEach(function (sel) {
+                    var qid = Number(sel.getAttribute("data-qid"));
+                    freshAll[idx].essayScores[qid] = Number(sel.value);
+                  });
+                  freshAll[idx].essayPoints = computeEssayTotalPoints(freshAll[idx].essayScores);
+                  freshAll[idx].finalScore = computeFinalGrade(freshAll[idx].mcScore, freshAll[idx].essayPoints);
+                  freshAll[idx].essayGraded = true;
+                  saveRecapRecords(freshAll);
+                  renderRecapDashboard();
+                }
+              }
+            }
+          ]
+        });
+
+        document.querySelectorAll(".modal-essay-score-select").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var tempScores = {};
+            document.querySelectorAll(".modal-essay-score-select").forEach(function (s) {
+              tempScores[Number(s.getAttribute("data-qid"))] = Number(s.value);
+            });
+            var pts = computeEssayTotalPoints(tempScores);
+            var fin = computeFinalGrade(record.mcScore, pts);
+            var ptsEl = document.getElementById("modal-live-essay-pts");
+            var finEl = document.getElementById("modal-live-final");
+            if (ptsEl) ptsEl.textContent = String(pts);
+            if (finEl) finEl.textContent = String(fin);
+          });
+        });
+      }
+
+      function openImportStudentCodeModal() {
+        openModal({
+          emoji: "📥",
+          title: "Impor Kode Jawaban Siswa (PG + Uraian)",
+          html:
+            '<span>Tempelkan (<em>paste</em>) <strong>Kode Rekapan Siswa</strong> yang dikirim siswa dari HP/laptop mereka (mendukung satu atau beberapa kode sekaligus, pisahkan dengan baris baru):</span>' +
+            '<textarea id="import-code-textarea" class="code-textarea" style="min-height:110px;" placeholder="Tempel kode berawalan TFUE2:... di sini"></textarea>' +
+            '<div id="import-code-error" class="pwd-error-msg hidden"></div>',
+          buttons: [
+            { label: "Batal", className: "btn btn-outline" },
+            {
+              label: "✅ Impor ke Rekapan",
+              className: "btn btn-primary",
+              keepOpen: true,
+              onClick: function () {
+                var ta = document.getElementById("import-code-textarea");
+                var errBox = document.getElementById("import-code-error");
+                var lines = String(ta.value || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+                if (!lines.length) {
+                  errBox.textContent = "❌ Silakan tempelkan minimal satu kode rekapan siswa terlebih dahulu.";
+                  errBox.classList.remove("hidden");
+                  return;
+                }
+                var importedCount = 0;
+                try {
+                  lines.forEach(function (line) {
+                    var rec = decodeSubmissionCode(line);
+                    upsertRecapRecord(rec);
+                    importedCount++;
+                  });
+                  closeModal();
+                  renderRecapDashboard();
+                  openModal({
+                    emoji: "🎉",
+                    title: "Impor Berhasil!",
+                    text: importedCount + " data jawaban siswa (termasuk seluruh jawaban uraian No. 11–15) berhasil ditambahkan ke Dashboard Rekapan Guru.",
+                    buttons: [{ label: "OK", className: "btn btn-emerald" }]
+                  });
+                } catch (err) {
+                  errBox.textContent = "❌ Gagal membaca kode: " + err.message + " Pastikan seluruh kode disalin utuh.";
+                  errBox.classList.remove("hidden");
+                }
+              }
+            }
+          ]
+        });
+        setTimeout(function () {
+          var ta = document.getElementById("import-code-textarea");
+          if (ta) ta.focus();
+        }, 40);
+      }
+
+      function exportRecapToCSV() {
+        var records = getFilteredRecapRecords();
+        if (!records.length) {
+          openModal({
+            emoji: "ℹ️",
+            title: "Belum Ada Data untuk Diekspor",
+            text: "Belum ada data rekapan siswa yang tersedia untuk diunduh ke Excel.",
+            buttons: [{ label: "OK", className: "btn btn-primary" }]
+          });
+          return;
+        }
+
+        function csvCell(val) {
+          var s = String(val == null ? "" : val).replace(/\r?\n/g, " | ");
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+
+        var headers = [
+          "No", "Nama Siswa", "Kelas", "Tanggal", "Waktu Submit", "Durasi",
+          "PG Benar", "Skor PG (0-100)",
+          "PG 1", "PG 2", "PG 3", "PG 4", "PG 5", "PG 6", "PG 7", "PG 8", "PG 9", "PG 10",
+          "Jawaban 11a", "Jawaban 11b", "Jawaban 11c", "Skor No 11 (0-20)",
+          "Jawaban 12a", "Jawaban 12b", "Jawaban 12c", "Skor No 12 (0-20)",
+          "Jawaban 13", "Skor No 13 (0-20)",
+          "Jawaban 14a", "Jawaban 14b", "Jawaban 14c", "Skor No 14 (0-20)",
+          "Jawaban 15", "Skor No 15 (0-20)",
+          "Total Skor Uraian (0-100)", "Nilai Akhir Gabungan (60% PG + 40% Uraian)", "Status Penilaian"
+        ];
+
+        var csvLines = ["\uFEFF" + headers.map(csvCell).join(",")];
+
+        records.forEach(function (r, idx) {
+          var mc = r.mcAnswers || {};
+          var ea = r.essayAnswers || {};
+          var es = r.essayScores || {};
+          var essayPts = computeEssayTotalPoints(es);
+          var finalGrade = computeFinalGrade(r.mcScore, essayPts);
+
+          var row = [
+            idx + 1,
+            r.nama,
+            r.kelas,
+            r.tanggal,
+            r.submittedAt || "",
+            r.duration || "",
+            r.mcCorrect + "/10",
+            r.mcScore,
+            mc[1] || "-", mc[2] || "-", mc[3] || "-", mc[4] || "-", mc[5] || "-",
+            mc[6] || "-", mc[7] || "-", mc[8] || "-", mc[9] || "-", mc[10] || "-",
+            (ea[11] && ea[11].a) || "",
+            (ea[11] && ea[11].b) || "",
+            (ea[11] && ea[11].c) || "",
+            Number(es[11] || 0),
+            (ea[12] && ea[12].a) || "",
+            (ea[12] && ea[12].b) || "",
+            (ea[12] && ea[12].c) || "",
+            Number(es[12] || 0),
+            (ea[13] && ea[13].utama) || "",
+            Number(es[13] || 0),
+            (ea[14] && ea[14].a) || "",
+            (ea[14] && ea[14].b) || "",
+            (ea[14] && ea[14].c) || "",
+            Number(es[14] || 0),
+            (ea[15] && ea[15].utama) || "",
+            Number(es[15] || 0),
+            essayPts,
+            finalGrade,
+            r.essayGraded ? "Sudah Dinilai" : "Belum Dinilai"
+          ];
+          csvLines.push(row.map(csvCell).join(","));
+        });
+
+        var blob = new Blob([csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "Rekapan-Tes-Formatif-Usaha-Energi-" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("tab-recap-table").addEventListener("click", function () {
+        appState.recapTab = "table";
+        renderRecapDashboard();
+      });
+
+      document.getElementById("tab-recap-essays").addEventListener("click", function () {
+        appState.recapTab = "essays";
+        renderRecapDashboard();
+      });
+
+      document.getElementById("recap-search-input").addEventListener("input", renderRecapDashboard);
+      document.getElementById("recap-class-filter").addEventListener("change", renderRecapDashboard);
+      document.getElementById("btn-open-import-modal").addEventListener("click", openImportStudentCodeModal);
+      document.getElementById("btn-export-csv").addEventListener("click", exportRecapToCSV);
+      document.getElementById("btn-print-recap").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("btn-clear-all-recap").addEventListener("click", function () {
+        openModal({
+          emoji: "⚠️",
+          title: "Reset Seluruh Data Rekapan?",
+          text: "Semua data nilai dan jawaban uraian siswa yang tersimpan di perangkat ini akan dihapus permanen.",
+          buttons: [
+            { label: "Batal", className: "btn btn-outline" },
+            {
+              label: "Ya, Hapus Semua",
+              className: "btn btn-primary",
+              onClick: function () {
+                saveRecapRecords([]);
+                renderRecapDashboard();
+              }
+            }
+          ]
+        });
+      });
+
+      /* -----------------------------------------------------------------
+         11. UTILITIES & INITIALIZATION
+         ----------------------------------------------------------------- */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function formatDateIndo(iso) {
+        if (!iso) return "-";
+        var p = iso.split("-");
+        if (p.length !== 3) return iso;
+        var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+
+      function initApp() {
+        setDefaultDate();
+        buildNavigationPills();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
